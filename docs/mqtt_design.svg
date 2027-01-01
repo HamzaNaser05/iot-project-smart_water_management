@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 940" width="1500" height="940" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
+    <marker id="dn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9730d"/></marker>
+    <marker id="gy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#616e7c"/></marker>
+    <style>
+      .t  { font-size: 13px; fill: #1f2933; }
+      .ts { font-size: 12px; fill: #3e4c59; }
+      .tb { font-size: 14px; font-weight: 600; fill: #1f2933; }
+      .h  { font-size: 16px; font-weight: 700; fill: #1f2933; }
+      .lbl{ font-size: 12px; fill: #1f2933; }
+      .mono{ font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 12px; fill: #1f2933; }
+      .big{ fill: #ffffff; stroke: #52606d; stroke-width: 1.6; }
+      .sub{ fill: #f5f7fa; stroke: #cbd2d9; stroke-width: 1; }
+      .up { stroke: #1f6fb2; stroke-width: 2.2; fill: none; marker-end: url(#up); }
+      .dn { stroke: #d9730d; stroke-width: 2.2; fill: none; marker-end: url(#dn); }
+      .gy { stroke: #616e7c; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; marker-end: url(#gy); }
+    </style>
+  </defs>
+  <rect width="1500" height="940" fill="#ffffff"/>
+  <text x="750" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#1f2933">MQTT design: private broker, topics, QoS 1 and reliability features</text>
+
+  <!-- three columns -->
+  <rect x="30"  y="70" width="330" height="520" rx="10" class="big"/>
+  <rect x="585" y="70" width="330" height="520" rx="10" class="big"/>
+  <rect x="1140" y="70" width="330" height="520" rx="10" class="big"/>
+
+  <text x="195"  y="98" text-anchor="middle" class="h">ESP32 node (Wokwi)</text>
+  <text x="195"  y="116" text-anchor="middle" class="ts">client esp32-dev01 · user swm-dev01</text>
+  <text x="750"  y="98" text-anchor="middle" class="h">Mosquitto 2.0 broker</text>
+  <text x="750"  y="116" text-anchor="middle" class="ts">127.0.0.1:1883 · MQTT 3.1.1 · local only</text>
+  <text x="1305" y="98" text-anchor="middle" class="h">Node-RED backend</text>
+  <text x="1305" y="116" text-anchor="middle" class="ts">client nodered-swm-backend · user swm-nodered</text>
+
+  <!-- ESP32 contents -->
+  <rect x="48" y="135" width="294" height="105" rx="6" class="sub"/>
+  <text x="60" y="156" class="tb">Publishes</text>
+  <text x="60" y="176" class="mono">telemetry  alert  ack</text>
+  <text x="60" y="196" class="mono">status = online (retained)</text>
+  <text x="60" y="216" class="ts">flow, total, state, valve, RSSI, seq</text>
+  <rect x="48" y="252" width="294" height="85" rx="6" class="sub"/>
+  <text x="60" y="273" class="tb">Subscribes</text>
+  <text x="60" y="293" class="mono">cmd  config</text>
+  <text x="60" y="313" class="ts">valve, reset, mute, ping · thresholds</text>
+  <rect x="48" y="349" width="294" height="225" rx="6" class="sub"/>
+  <text x="60" y="370" class="tb">Reliability on the device</text>
+  <text x="60" y="392" class="t">• Last Will: status = "offline"</text>
+  <text x="60" y="412" class="t">• Keepalive 15 s, auto reconnect</text>
+  <text x="60" y="432" class="t">• Offline buffer: 300 telemetry samples</text>
+  <text x="60" y="452" class="t">   + alerts (sent first on reconnect)</text>
+  <text x="60" y="472" class="t">• boot id + seq number in telemetry</text>
+  <text x="60" y="492" class="t">• Retained config restored on boot</text>
+  <text x="60" y="512" class="t">• Clean session, own client id</text>
+  <text x="60" y="540" class="ts">Wi-Fi Wokwi-GUEST → private gateway</text>
+  <text x="60" y="558" class="ts">host.wokwi.internal → this computer</text>
+
+  <!-- Broker contents -->
+  <rect x="603" y="135" width="294" height="140" rx="6" class="sub"/>
+  <text x="615" y="156" class="tb">Security</text>
+  <text x="615" y="177" class="t">• No anonymous clients</text>
+  <text x="615" y="197" class="t">• Password file, one user per client</text>
+  <text x="615" y="217" class="t">• ACL, least privilege:</text>
+  <text x="627" y="237" class="ts">device: write data topics, read cmd/config</text>
+  <text x="627" y="255" class="ts">backend and tests: swm/# read + write</text>
+  <rect x="603" y="287" width="294" height="140" rx="6" class="sub"/>
+  <text x="615" y="308" class="tb">State kept by the broker</text>
+  <text x="615" y="329" class="t">• Retained: status, config,</text>
+  <text x="627" y="347" class="t">swm/backend/status</text>
+  <text x="615" y="367" class="t">• Persistent session for Node-RED:</text>
+  <text x="627" y="385" class="t">QoS 1 messages queued while it is down</text>
+  <text x="615" y="405" class="t">• Publishes the Last Will on a dead client</text>
+  <rect x="603" y="439" width="294" height="135" rx="6" class="sub"/>
+  <text x="615" y="460" class="tb">Topic tree: root swm/dev01/</text>
+  <text x="615" y="481" class="mono">telemetry   alert   ack</text>
+  <text x="615" y="499" class="mono">status      cmd     config</text>
+  <text x="615" y="519" class="mono">swm/backend/status</text>
+  <text x="615" y="542" class="ts">Every topic is used at QoS 1</text>
+  <text x="615" y="560" class="ts">(at least once, duplicates tolerated)</text>
+
+  <!-- Node-RED contents -->
+  <rect x="1158" y="135" width="294" height="105" rx="6" class="sub"/>
+  <text x="1170" y="156" class="tb">Subscribes (swm/dev01/#)</text>
+  <text x="1170" y="176" class="mono">telemetry  alert  status  ack</text>
+  <text x="1170" y="198" class="ts">persistent session, Last Will on</text>
+  <text x="1170" y="216" class="ts">swm/backend/status = offline</text>
+  <rect x="1158" y="252" width="294" height="85" rx="6" class="sub"/>
+  <text x="1170" y="273" class="tb">Publishes</text>
+  <text x="1170" y="293" class="mono">cmd  config (retained)</text>
+  <text x="1170" y="313" class="ts">buttons and thresholds on the dashboard</text>
+  <rect x="1158" y="349" width="294" height="225" rx="6" class="sub"/>
+  <text x="1170" y="370" class="tb">What it does with the data</text>
+  <text x="1170" y="392" class="t">• Stores telemetry and alerts (SQLite)</text>
+  <text x="1170" y="412" class="t">• Removes duplicates and restart gaps</text>
+  <text x="1170" y="432" class="t">  using boot id + seq</text>
+  <text x="1170" y="452" class="t">• Backend analytics: daily quota,</text>
+  <text x="1170" y="472" class="t">  night-time flow</text>
+  <text x="1170" y="492" class="t">• Live dashboard and command log</text>
+  <text x="1170" y="512" class="t">• CSV export, status API</text>
+  <text x="1170" y="540" class="ts">http://127.0.0.1:1880/dashboard</text>
+
+  <!-- ESP32 -> broker (blue) -->
+  <text x="472" y="150" text-anchor="middle" class="lbl">telemetry · QoS 1</text>
+  <path class="up" d="M360,157 H585"/>
+  <text x="472" y="190" text-anchor="middle" class="lbl">alert · QoS 1</text>
+  <path class="up" d="M360,197 H585"/>
+  <text x="472" y="230" text-anchor="middle" class="lbl">status online · QoS 1, retained</text>
+  <path class="up" d="M360,237 H585"/>
+  <text x="472" y="270" text-anchor="middle" class="lbl">ack · QoS 1</text>
+  <path class="up" d="M360,277 H585"/>
+  <!-- broker -> ESP32 (orange) -->
+  <text x="472" y="330" text-anchor="middle" class="lbl">cmd · QoS 1</text>
+  <path class="dn" d="M585,337 H360"/>
+  <text x="472" y="370" text-anchor="middle" class="lbl">config · QoS 1, retained</text>
+  <path class="dn" d="M585,377 H360"/>
+  <!-- Last Will -->
+  <text x="472" y="420" text-anchor="middle" class="lbl">Last Will "offline" registered at connect</text>
+  <text x="472" y="436" text-anchor="middle" class="ts">broker publishes it if the device drops</text>
+  <path class="gy" d="M360,445 H585"/>
+
+  <!-- broker -> Node-RED (blue) -->
+  <text x="1027" y="150" text-anchor="middle" class="lbl">telemetry, alert, ack · QoS 1</text>
+  <path class="up" d="M915,157 H1140"/>
+  <text x="1027" y="190" text-anchor="middle" class="lbl">status (retained) · QoS 1</text>
+  <path class="up" d="M915,197 H1140"/>
+  <!-- Node-RED -> broker (orange) -->
+  <text x="1027" y="330" text-anchor="middle" class="lbl">cmd · QoS 1</text>
+  <path class="dn" d="M1140,337 H915"/>
+  <text x="1027" y="370" text-anchor="middle" class="lbl">config · QoS 1, retained</text>
+  <path class="dn" d="M1140,377 H915"/>
+  <text x="1027" y="420" text-anchor="middle" class="lbl">swm/backend/status</text>
+  <text x="1027" y="436" text-anchor="middle" class="ts">online / Last Will offline · retained</text>
+  <path class="gy" d="M1140,445 H915"/>
+
+  <!-- QoS box -->
+  <rect x="30" y="620" width="710" height="290" rx="10" fill="#eaf4fb" stroke="#9aa5b1"/>
+  <text x="50" y="650" class="h">QoS levels and why QoS 1 is used</text>
+  <rect x="50" y="665" width="670" height="30" class="sub"/>
+  <text x="62" y="685" class="tb">QoS</text><text x="130" y="685" class="tb">Guarantee</text><text x="370" y="685" class="tb">Fit for this project</text>
+  <rect x="50" y="695" width="670" height="38" fill="#ffffff" stroke="#cbd2d9"/>
+  <text x="62" y="719" class="t">0</text><text x="130" y="719" class="t">At most once, may be lost</text><text x="370" y="719" class="t">Not used</text>
+  <rect x="50" y="733" width="670" height="38" fill="#fff6e8" stroke="#d9730d"/>
+  <text x="62" y="757" class="tb">1</text><text x="130" y="757" class="tb">At least once, acknowledged</text><text x="370" y="757" class="tb">Used for every topic</text>
+  <rect x="50" y="771" width="670" height="38" fill="#ffffff" stroke="#cbd2d9"/>
+  <text x="62" y="795" class="t">2</text><text x="130" y="795" class="t">Exactly once, 4-step handshake</text><text x="370" y="795" class="t">Not used (extra overhead)</text>
+  <text x="50" y="835" class="t">A lost leak alert is the worst failure, so delivery is guaranteed (QoS 1).</text>
+  <text x="50" y="855" class="t">A duplicate telemetry sample is harmless: Node-RED removes it using boot id + seq.</text>
+  <text x="50" y="875" class="t">Retained messages give a restarted device its thresholds at once.</text>
+  <text x="50" y="895" class="t">Last Will tells the dashboard the device is offline within about 22 s.</text>
+
+  <!-- Legend -->
+  <rect x="770" y="620" width="700" height="290" rx="10" fill="#ffffff" stroke="#9aa5b1"/>
+  <text x="790" y="650" class="h">Legend and message flow</text>
+  <path class="up" d="M795,678 H880"/><text x="895" y="682" class="t">Data path: device to broker to backend (telemetry, alert, status, ack)</text>
+  <path class="dn" d="M795,712 H880"/><text x="895" y="716" class="t">Control path: dashboard to broker to device (cmd, config)</text>
+  <path class="gy" d="M795,746 H880"/><text x="895" y="750" class="t">Presence: Last Will registered at connect, published by the broker if the client dies</text>
+  <text x="790" y="788" class="tb">Example: a burst pipe</text>
+  <text x="790" y="810" class="t">1. ESP32 sees 22 L/min for 10 s, closes the valve, publishes alert (QoS 1).</text>
+  <text x="790" y="830" class="t">2. Broker delivers it to Node-RED, which stores it and shows it live.</text>
+  <text x="790" y="850" class="t">3. The user presses Reset alarm: Node-RED publishes cmd (QoS 1).</text>
+  <text x="790" y="870" class="t">4. ESP32 acts, publishes ack, and the command log shows the result.</text>
+  <text x="790" y="892" class="ts">If Wi-Fi is down in step 1, the alert is buffered and sent first on reconnect.</text>
+</svg>

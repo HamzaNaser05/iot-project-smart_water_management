@@ -1,0 +1,131 @@
+time_local,id,device,ts,received,type,origin,severity,flow,duration_s,event_l,action,source,details
+2026-12-18 19:52:45,28,dev01,1797616365233,1797616365233,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-18 19:52:45,29,dev01,1797616365512,1797616365512,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-18 19:53:01,30,dev01,1797616381433,1797616381433,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-18 19:53:01,31,dev01,1797616381681,1797616381682,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-19 13:00:10,41,dev01,1797678010678,1797678010678,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-19 13:02:06,42,dev01,1797678126215,1797678126215,CONTINUOUS_FLOW,edge,critical,6.67,60,7.3,VALVE_CLOSED,,
+2026-12-19 13:02:19,43,dev01,1797678139230,1797678139230,VALVE_FAILURE,edge,critical,6.53,5,7.84,NONE,,
+2026-12-19 13:03:10,44,dev01,1797678190776,1797678190776,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-19 13:27:31,45,dev01,1797679651156,1797679651156,CONTINUOUS_FLOW,edge,critical,8,60,7.96,VALVE_CLOSED,,
+2026-12-19 13:27:45,46,dev01,1797679665181,1797679665181,ALARM_CLEARED,edge,info,0,0,0,NONE,button,
+2026-12-19 13:29:31,47,dev01,1797679771692,1797679771692,CONTINUOUS_FLOW,edge,critical,3.2,60,5.1,VALVE_CLOSED,,
+2026-12-19 13:30:03,48,dev01,1797679803084,1797679803084,ALARM_CLEARED,edge,info,0,0,0,NONE,button,
+2026-12-19 13:31:35,49,dev01,1797679895496,1797679895496,BURST,edge,critical,22.53,1,0.64,VALVE_CLOSED,,
+2026-12-19 13:31:48,50,dev01,1797679908913,1797679908914,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-19 13:32:07,51,dev01,1797679927357,1797679927357,BURST,edge,critical,22.67,10,3.74,VALVE_CLOSED,,
+2026-12-19 13:32:19,52,dev01,1797679939163,1797679939163,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-19 13:36:30,53,dev01,1797680190951,1797680190951,CONTINUOUS_FLOW,edge,critical,17.87,60,17.6,VALVE_CLOSED,,
+2026-12-19 13:36:58,54,dev01,1797680218785,1797680218786,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-19 13:38:01,55,dev01,1797680281590,1797680281590,EXCESS_VOLUME,edge,critical,13.73,10,2.11,VALVE_CLOSED,,
+2026-12-19 13:38:22,56,dev01,1797680302501,1797680302501,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-19 13:38:40,57,dev01,1797680320375,1797680320375,EXCESS_VOLUME,edge,critical,13.73,10,2.1,VALVE_CLOSED,,
+2026-12-19 13:38:56,58,dev01,1797680336450,1797680336450,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-19 14:16:59,59,dev01,1797682619681,1797682619682,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 33 s while connected
+2026-12-19 14:17:01,60,dev01,1797682621182,1797682621182,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-19 14:17:18,61,dev01,1797682638122,1797682638122,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-19 14:17:43,62,dev01,1797682663202,1797682663203,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-19 14:27:21,63,dev01,1797683241014,1797683241014,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-19 15:30:07,64,dev01,1797687007135,1797687007135,EXCESS_VOLUME,edge,critical,23.6,799,160.16,VALVE_CLOSED,,
+2026-12-19 15:30:28,65,dev01,1797687028256,1797687028256,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-19 15:31:37,66,dev01,1797687097014,1797687097014,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-19 15:31:37,67,dev01,1797687097260,1797687097260,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-19 15:32:28,68,dev01,1797687148405,1797687148405,EXCESS_VOLUME,edge,critical,4.4,28,2.05,VALVE_CLOSED,,
+2026-12-19 15:32:49,69,dev01,1797687169094,1797687169094,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-19 15:38:47,70,dev01,1797687527109,1797687527109,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 31 s while connected
+2026-12-19 15:38:49,71,dev01,1797687529245,1797687529245,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-19 19:03:47,72,dev01,1797699827730,1797699827731,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-19 19:05:33,73,dev01,1797699933747,1797699933747,EXCESS_VOLUME,edge,critical,9.33,14,2.04,VALVE_CLOSED,,
+2026-12-19 19:06:29,74,dev01,1797699989677,1797699989677,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-19 19:19:31,75,dev01,1797700771255,1797700771256,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-19 23:32:00,76,dev01,1797715920571,1797715920571,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-19 23:32:59,77,dev01,1797715979423,1797715979423,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 33 s while connected
+2026-12-19 23:33:07,78,dev01,1797715987214,1797715987214,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-19 23:45:47,79,dev01,1797716747473,1797716747473,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-19 23:46:13,80,dev01,1797716773259,1797716773259,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-19 23:51:07,81,dev01,1797717067520,1797717067520,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-19 23:51:31,82,dev01,1797717091238,1797717091238,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-19 23:51:37,83,dev01,1797717097855,1797717097855,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-19 23:54:40,84,dev01,1797717280161,1797717280161,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 31 s while connected
+2026-12-19 23:55:13,85,dev01,1797717313190,1797717313191,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-19 23:55:21,86,dev01,1797717321291,1797717321291,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-19 23:55:49,87,dev01,1797717349201,1797717349201,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-27 13:26:43,91,dev01,1798370803812,1798370803812,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-27 13:29:05,92,dev01,1798370945974,1798370945974,BURST,edge,critical,24.93,10,4.49,VALVE_CLOSED,,
+2026-12-27 13:29:17,93,dev01,1798370957820,1798370957821,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-27 13:29:40,94,dev01,1798370980730,1798370980731,BURST,edge,critical,24.93,10,4.46,VALVE_CLOSED,,
+2026-12-27 13:29:51,95,dev01,1798370991156,1798370991156,VALVE_FAILURE,edge,critical,25.07,5,6.54,RETRYING,,valve closed but water still flows: the device is trying to free it
+2026-12-27 13:30:34,96,dev01,1798371034003,1798371034003,VALVE_STUCK,edge,critical,24.93,26,15.29,CLOSE_MAIN_VALVE,,the valve cannot stop the water: CLOSE THE MAIN VALVE BY HAND
+2026-12-27 13:30:42,97,dev01,1798371042856,1798371042856,FLOW_STOPPED,edge,info,0,30,0,VALVE_CLOSED,,"the water has stopped after a valve fault; check the valve, then reset the alarm"
+2026-12-27 13:30:47,98,dev01,1798371047507,1798371047508,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-27 13:31:10,99,dev01,1798371070772,1798371070772,BURST,edge,critical,25.07,10,4.44,VALVE_CLOSED,,
+2026-12-27 13:31:21,100,dev01,1798371081183,1798371081183,VALVE_FAILURE,edge,critical,25.07,5,6.52,RETRYING,,valve closed but water still flows: the device is trying to free it
+2026-12-27 13:31:31,101,dev01,1798371091653,1798371091653,FLOW_STOPPED,edge,info,0,10,0,VALVE_CLOSED,,"the water has stopped after a valve fault; check the valve, then reset the alarm"
+2026-12-27 13:31:32,102,dev01,1798371092166,1798371092166,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-27 13:33:28,103,dev01,1798371208949,1798371208949,CONTINUOUS_FLOW,edge,critical,0.53,60,0.5,VALVE_CLOSED,,
+2026-12-27 13:33:33,104,dev01,1798371213493,1798371213493,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-27 13:34:15,105,dev01,1798371255576,1798371255576,EXCESS_VOLUME,edge,critical,15.07,21,5.17,VALVE_CLOSED,,
+2026-12-27 13:34:19,106,dev01,1798371259941,1798371259941,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-27 13:34:52,107,dev01,1798371292994,1798371292994,BURST,edge,critical,24.93,10,4.47,VALVE_CLOSED,,
+2026-12-27 13:36:21,108,dev01,1798371381610,1798371381611,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-27 13:37:07,109,dev01,1798371427810,1798371427811,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-27 13:37:07,110,dev01,1798371427975,1798371427976,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-27 13:37:57,111,dev01,1798371477226,1798371477226,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-27 13:37:57,112,dev01,1798371477395,1798371477395,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-27 13:38:20,113,dev01,1798371500375,1798371500375,BURST,edge,critical,25.07,10,4.79,VALVE_CLOSED,,
+2026-12-27 13:39:21,114,dev01,1798371561770,1798371561770,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-27 13:39:21,115,dev01,1798371561970,1798371561970,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-27 13:39:36,116,dev01,1798371576777,1798371576777,BURST,edge,critical,25.07,10,4.17,VALVE_CLOSED,,
+2026-12-27 13:39:57,117,dev01,1798371597970,1798371597970,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-27 13:39:58,118,dev01,1798371598203,1798371598203,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-27 13:40:07,119,dev01,1798371607019,1798371607019,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2026-12-27 13:40:48,120,dev01,1798371648259,1798371648260,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2026-12-27 14:00:44,124,dev01,1798372844561,1798372844561,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2026-12-27 14:04:04,125,dev01,1798373044425,1798373044426,VALVE_FAILURE,edge,critical,10.4,5,15.8,RETRYING,,valve closed but water still flows: the device is trying to free it
+2026-12-27 14:04:44,126,dev01,1798373084091,1798373084091,VALVE_STUCK,edge,critical,10.53,26,19.47,CLOSE_MAIN_VALVE,,the valve cannot stop the water: CLOSE THE MAIN VALVE BY HAND
+2026-12-27 14:05:28,127,dev01,1798373128227,1798373128227,FLOW_STOPPED,edge,info,0,49,0,VALVE_CLOSED,,"the water has stopped after a valve fault; check the valve, then reset the alarm"
+2026-12-27 14:05:53,128,dev01,1798373153166,1798373153166,ALARM_CLEARED,edge,info,0,0,0,NONE,button,
+2027-01-01 19:46:55,132,dev01,1798825615179,1798825615180,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 19:48:18,133,dev01,1798825698306,1798825698307,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 31 s while connected
+2027-01-01 19:49:00,134,dev01,1798825740345,1798825740345,VALVE_FAILURE,edge,critical,20.67,5,11.74,RETRYING,,valve closed but water still flows: the device is trying to free it
+2027-01-01 19:49:16,135,dev01,1798825756282,1798825756282,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2027-01-01 19:49:53,136,dev01,1798825793342,1798825793342,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 33 s while connected
+2027-01-01 19:50:33,137,dev01,1798825833165,1798825833165,VALVE_FAILURE,edge,critical,20.67,5,7.59,RETRYING,,valve closed but water still flows: the device is trying to free it
+2027-01-01 19:50:41,138,dev01,1798825841589,1798825841590,ALARM_CLEARED,edge,info,0,0,0,NONE,remote,
+2027-01-01 19:51:43,139,dev01,1798825903377,1798825903377,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 30 s while connected
+2027-01-01 19:51:51,140,dev01,1798825911747,1798825911748,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 19:56:57,141,dev01,1798826217850,1798826217850,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 19:57:21,142,dev01,1798826241769,1798826241769,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 19:57:29,143,dev01,1798826249120,1798826249120,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 19:59:04,144,dev01,1798826344018,1798826344018,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 19:59:04,145,dev01,1798826344364,1798826344364,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 20:00:15,146,dev01,1798826415709,1798826415709,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 20:00:22,147,dev01,1798826422650,1798826422650,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 20:00:45,148,dev01,1798826445712,1798826445712,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 20:00:54,149,dev01,1798826454684,1798826454684,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 20:03:39,150,dev01,1798826619715,1798826619715,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 20:03:50,151,dev01,1798826630171,1798826630172,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 20:03:53,152,dev01,1798826633698,1798826633698,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 37 s while connected
+2027-01-01 20:05:27,153,dev01,1798826727768,1798826727769,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 20:05:38,154,dev01,1798826738465,1798826738467,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 20:06:03,155,dev01,1798826763724,1798826763725,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 20:06:11,156,dev01,1798826771397,1798826771397,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 20:10:53,157,dev01,1798827053900,1798827053900,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 31 s while connected
+2027-01-01 20:11:28,158,dev01,1798827088921,1798827088921,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 35 s while connected
+2027-01-01 20:11:33,159,dev01,1798827093742,1798827093743,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 20:11:39,160,dev01,1798827099865,1798827099866,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 20:13:23,164,dev01,1798827203693,1798827203694,COMMAND_FAILED,backend,critical,,,,WAITING_TO_RESEND,,"""Close valve"" got no reply in 5 s. It will be sent again when the device answers. If water is running, close the main valve by hand."
+2027-01-01 20:13:29,165,dev01,1798827209630,1798827209630,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 31 s while connected
+2027-01-01 20:13:39,166,dev01,1798827219729,1798827219729,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 20:14:06,167,dev01,1798827246516,1798827246516,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 20:14:48,168,dev01,1798827288460,1798827288461,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 32 s while connected
+2027-01-01 20:14:48,169,dev01,1798827288466,1798827288467,COMMAND_FAILED,backend,warning,,,,NONE,,"""Open valve"" got no reply in 5 s. It will not be sent again."
+2027-01-01 20:14:51,170,dev01,1798827291765,1798827291765,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 20:15:22,173,dev01,1798827322229,1798827322230,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 20:16:43,174,dev01,1798827403478,1798827403478,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 32 s while connected
+2027-01-01 20:16:51,175,dev01,1798827411697,1798827411697,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 20:17:12,176,dev01,1798827432982,1798827432982,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 20:31:57,183,dev01,1798828317695,1798828317695,DEVICE_OFFLINE,backend,warning,,,,NONE,,Last Will received: device lost its connection
+2027-01-01 20:32:00,184,dev01,1798828320873,1798828320875,COMMAND_FAILED,backend,critical,,,,WAITING_TO_RESEND,,"""Close valve"" got no reply in 5 s. It will be sent again when the device answers. If water is running, close the main valve by hand."
+2027-01-01 20:32:08,185,dev01,1798828328673,1798828328674,DEVICE_ONLINE,backend,info,,,,NONE,,device (re)connected to the broker
+2027-01-01 20:53:21,189,dev01,1798829601573,1798829601573,DATA_STALE,backend,warning,,,,NONE,,no telemetry for 30 s while connected

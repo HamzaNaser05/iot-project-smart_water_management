@@ -1,0 +1,18 @@
+# Topic permissions (least privilege)
+
+# ESP32 device: publishes its data, only reads its commands/config
+user swm-dev01
+topic write swm/dev01/telemetry
+topic write swm/dev01/alert
+topic write swm/dev01/status
+topic write swm/dev01/ack
+topic read  swm/dev01/cmd
+topic read  swm/dev01/config
+
+# Node-RED backend: reads everything, sends commands/config
+user swm-nodered
+topic readwrite swm/#
+
+# Automated tests: full access to the project tree
+user swm-tester
+topic readwrite swm/#

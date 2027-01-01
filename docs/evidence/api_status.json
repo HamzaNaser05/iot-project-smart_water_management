@@ -1,0 +1,61 @@
+{
+    "generated": "2027-01-01T18:53:25.402Z",
+    "backendCfg": {
+        "dailyQuotaL": 500,
+        "nightStart": 1,
+        "nightEnd": 5
+    },
+    "deviceConfig": {
+        "maxFlow": 25,
+        "burstTimeS": 15,
+        "leakMinFlow": 0.2,
+        "contLimitS": 1800,
+        "maxEventL": 175,
+        "telemetryS": 10
+    },
+    "devices": [
+        {
+            "device": "dev01",
+            "online": true,
+            "statusChangedAt": 1798828328673,
+            "stale": false,
+            "lastSeen": 1798829602774,
+            "todayL": 163.95,
+            "todayPeak": 20.8,
+            "ts": 1798829602774,
+            "received": 1798829602774,
+            "boot": 8820825,
+            "seq": 56,
+            "flow": 0,
+            "total": 0.81,
+            "delta_l": 0,
+            "event_l": 0,
+            "state": "IDLE",
+            "valve": "closed",
+            "rssi": -91,
+            "buffered": 0,
+            "valve_fault": "none",
+            "waiting": null
+        },
+        {
+            "device": "e2etest",
+            "lastSeen": 1798829595514,
+            "online": false,
+            "stale": false,
+            "ts": 1798829594011,
+            "received": 1798829594011,
+            "boot": 5592964,
+            "seq": 3,
+            "flow": 5.5,
+            "total": 2,
+            "delta_l": 0.25,
+            "event_l": 0.5,
+            "state": "IN_USE",
+            "valve": "open",
+            "rssi": -60,
+            "buffered": 0,
+            "valve_fault": "none",
+            "statusChangedAt": 1798829596626
+        }
+    ]
+}

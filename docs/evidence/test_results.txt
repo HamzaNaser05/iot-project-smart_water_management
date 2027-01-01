@@ -1,0 +1,81 @@
+== Firmware leak rules + valve guard (compiled for the PC) ==
+  ✔ normal use: IN_USE, then IDLE 3 s after the flow stops, no alert
+  ✔ burst: alarm and valve closed after 10 s above 20 L/min
+  ✔ burst: a short peak does not trigger
+  ✔ continuous flow: alarm after 60 s of a small leak
+  ✔ continuous flow: a 2 s pause does not end the event, a 3 s pause does
+  ✔ flow below leakMinFlow is ignored
+  ✔ excess volume: alarm at 100 L in one use
+  ✔ sensor fault: reported once, never closes the valve
+  ✔ reset reopens and the rules work again
+  ✔ healthy valve: no valve fault after a shut-off
+  ✔ stuck valve: failure after 5 s, 3 tries, then VALVE_STUCK
+  ✔ valve freed by a retry: FLOW_STOPPED, alarm stays on, valve stays closed
+  ✔ main valve closed by hand after VALVE_STUCK: FLOW_STOPPED
+  ✔ still stuck: tries again and repeats the alert after 5 min
+  ✔ valve closed by the user but stuck: alarm too
+  ✔ opening the valve ends a fault
+  ✔ alarm restored after a reboot: valve stays closed until reset
+
+17 tests passed
+
+== Node-RED function unit tests (node) ==
+Validate + enrich
+  ✔ valid sample is stored and pushed live
+  ✔ impossible flow is rejected as INVALID_DATA
+  ✔ consumption = growth of the meter reading
+  ✔ QoS1 re-delivery (same boot+seq) is dropped
+  ✔ same seq after a reboot (new boot id) is NOT dropped
+  ✔ out-of-order samples do not double count
+  ✔ reboot with meter restored from flash continues counting
+  ✔ reboot with meter reset to 0 (Wokwi) counts from 0
+  ✔ buffered sample does not overwrite the live snapshot
+Stuck valve
+  ✔ valve fault reaches the live snapshot but not the SQL parameters
+  ✔ telemetry without valve_fault (older firmware) means no fault
+  ✔ VALVE_STUCK is critical and tells the user to close the main valve
+Online / offline (LWT)
+  ✔ offline after online raises DEVICE_OFFLINE once
+  ✔ Node-RED's own swm/backend/status is ignored
+Command tracker (device off, lost answers, late answers)
+  ✔ answered command: same log row becomes confirmed, no alert
+  ✔ two quick presses are matched by id, not by order
+  ✔ open without an answer: NO RESPONSE + COMMAND_FAILED after 5 s, never sent again
+  ✔ close without an answer (still shown ONLINE) waits, then is sent when the device is back
+  ✔ device known to be offline: close waits, open/reset/ping are refused at once
+  ✔ open or reset cancels a waiting close
+  ✔ a second close does not send the valve command twice
+  ✔ late answer corrects NO RESPONSE; a repeated answer changes nothing
+  ✔ thresholds set while offline: published retained, confirmed on reconnect, no alert
+  ✔ after a Node-RED restart a waiting close is kept, an old open is not sent
+  ✔ a device that never answers is not flooded
+  ✔ firmware without ids still gets its answers matched
+
+26 tests passed
+
+== Broker security + backend end-to-end tests (pytest) ==
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hamza/water_flow/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/hamza/water_flow
+collecting ... collected 17 items
+
+tests/test_backend_e2e.py::test_backend_is_up PASSED                     [  5%]
+tests/test_backend_e2e.py::test_telemetry_is_stored PASSED               [ 11%]
+tests/test_backend_e2e.py::test_consumption_is_computed PASSED           [ 17%]
+tests/test_backend_e2e.py::test_qos1_duplicate_is_stored_once PASSED     [ 23%]
+tests/test_backend_e2e.py::test_buffered_sample_is_stored_and_flagged PASSED [ 29%]
+tests/test_backend_e2e.py::test_invalid_data_is_rejected_and_alerted PASSED [ 35%]
+tests/test_backend_e2e.py::test_edge_alert_is_recorded PASSED            [ 41%]
+tests/test_backend_e2e.py::test_last_will_raises_offline_alert PASSED    [ 47%]
+tests/test_backend_e2e.py::test_history_export_csv PASSED                [ 52%]
+tests/test_backend_e2e.py::test_export_rejects_unknown_table PASSED      [ 58%]
+tests/test_broker.py::test_anonymous_rejected PASSED                     [ 64%]
+tests/test_broker.py::test_wrong_password_rejected PASSED                [ 70%]
+tests/test_broker.py::test_valid_users_accepted PASSED                   [ 76%]
+tests/test_broker.py::test_device_telemetry_reaches_backend PASSED       [ 82%]
+tests/test_broker.py::test_backend_command_reaches_device PASSED         [ 88%]
+tests/test_broker.py::test_device_cannot_send_commands PASSED            [ 94%]
+tests/test_broker.py::test_device_cannot_publish_outside_its_topics PASSED [100%]
+
+============================= 17 passed in 11.62s ==============================

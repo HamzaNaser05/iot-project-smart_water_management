@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Water Management - Presentation</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #d9dee4; }
+  body { font-family: "Segoe UI", Ubuntu, "Helvetica Neue", Arial, sans-serif; color: #1f2933; }
+  .slide { width: 1280px; height: 720px; background: #ffffff; position: relative; overflow: hidden;
+           padding: 56px 72px 48px; margin: 0 auto 24px; page-break-after: always; break-after: page; }
+  @media print { html, body { background: #ffffff; } .slide { margin: 0; } }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; height: 8px; width: 100%; background: #0b4f6c; }
+  .num { position: absolute; right: 40px; bottom: 22px; font-size: 15px; color: #7b8794; }
+  .foot { position: absolute; left: 72px; bottom: 22px; font-size: 15px; color: #7b8794; }
+  h1 { font-size: 40px; margin: 0 0 26px; color: #0b4f6c; }
+  h2 { font-size: 24px; margin: 0 0 10px; color: #0b4f6c; }
+  p, li { font-size: 23px; line-height: 1.45; }
+  ul { margin: 0; padding-left: 28px; }
+  li { margin: 6px 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+  .card { background: #f5f7fa; border: 1px solid #e1e5ea; border-radius: 12px; padding: 20px 24px; }
+  .card p, .card li { font-size: 20px; }
+  .big { font-size: 54px; font-weight: 700; color: #0b4f6c; line-height: 1.1; }
+  .muted { color: #52606d; }
+  table { border-collapse: collapse; width: 100%; font-size: 18px; }
+  th { background: #e4edf3; text-align: left; }
+  th, td { border: 1px solid #cbd2d9; padding: 7px 10px; vertical-align: top; }
+  .pass { color: #1b7f3b; font-weight: 700; }
+  code { font-family: "Ubuntu Mono", Consolas, monospace; background: #eef1f4; padding: 0 4px; border-radius: 4px; font-size: 0.92em; }
+  img.full { display: block; max-width: 100%; max-height: 560px; margin: 0 auto; border: 1px solid #e1e5ea; border-radius: 6px; }
+  img.half { width: 100%; max-height: 520px; object-fit: contain; border: 1px solid #e1e5ea; border-radius: 6px; }
+  .title-slide { background: linear-gradient(135deg, #0b4f6c 0%, #146c8f 60%, #1f8fb8 100%); color: #ffffff; padding: 120px 96px; }
+  .title-slide::before { display: none; }
+  .title-slide h1 { color: #ffffff; font-size: 64px; margin-bottom: 12px; }
+  .title-slide .sub { font-size: 28px; opacity: 0.92; }
+  .title-slide .meta { position: absolute; left: 96px; bottom: 90px; font-size: 22px; line-height: 1.6; opacity: 0.95; }
+  .flow { display: flex; align-items: center; justify-content: space-between; margin: 26px 0 8px; }
+  .flow div { background: #e4edf3; border-radius: 10px; padding: 14px 16px; font-size: 19px; text-align: center; width: 200px; }
+  .flow span { font-size: 28px; color: #0b4f6c; }
+  .tag { display: inline-block; background: #fff3c4; color: #8a5a00; padding: 2px 10px; border-radius: 6px; font-size: 18px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title-slide">
+  <h1>Smart Water Management</h1>
+  <div class="sub">Real-time water monitoring and leak detection with ESP32, MQTT and Node-RED</div>
+  <div class="meta">
+    Hamza Nasser · Osaid Motawi<br>
+    Internet of Things · Instructor: Dr. Moamin Abu Ghazaleh
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h1>The problem</h1>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Hidden leaks (running toilet, dripping tap, cracked pipe) waste water <b>for weeks</b> before the bill shows it.</li>
+        <li>A burst pipe can release <b>20–30 L/min</b> and flood a home within minutes, often when nobody is there.</li>
+        <li>A normal meter only shows a total. It can't tell <i>how</i> water is used, and it can't act.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Goal</h2>
+      <p>Measure flow continuously, recognise abnormal patterns, and <b>shut the water off automatically</b>, even
+         when the network is down, while giving the user live data, history, alerts and remote control.</p>
+    </div>
+  </div>
+  <div class="foot">Smart Water Management</div><div class="num">2</div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h1>Users and requirements</h1>
+  <div class="cols">
+    <div>
+      <h2>Who uses it</h2>
+      <ul>
+        <li>Homeowners and families</li>
+        <li>Building and facility managers</li>
+        <li>Schools, mosques, public washrooms</li>
+        <li>Small farms and greenhouses</li>
+      </ul>
+      <p class="muted">Installed on the main inlet pipe, after the utility meter.</p>
+    </div>
+    <div>
+      <h2>Requirements</h2>
+      <ul>
+        <li>Flow and volume every second</li>
+        <li>Detect burst, continuous flow, excess volume</li>
+        <li>Close the valve locally, <b>without network</b></li>
+        <li>Platform: live data, history, alerts, control</li>
+        <li>Private, authenticated, no data loss on outages</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">Smart Water Management</div><div class="num">3</div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h1>Solution: decide at the edge, analyse in the platform</h1>
+  <div class="flow">
+    <div>Flow sensor<br><b>pulses</b></div><span>→</span>
+    <div>ESP32<br><b>leak rules</b></div><span>→</span>
+    <div>Valve<br><b>closes</b></div><span>→</span>
+    <div>MQTT<br><b>alert + data</b></div><span>→</span>
+    <div>Node-RED<br><b>history, dashboard</b></div>
+  </div>
+  <table style="margin-top:22px">
+    <tr><th>Edge rule (ESP32)</th><th>Condition (default)</th><th>Action</th></tr>
+    <tr><td>Burst pipe</td><td>flow &gt; 20 L/min for 10 s</td><td>close valve, alarm, <code>BURST</code></td></tr>
+    <tr><td>Continuous flow (hidden leak)</td><td>water never pauses for 60 s (demo) / 30 min (real)</td><td>close valve, <code>CONTINUOUS_FLOW</code></td></tr>
+    <tr><td>Excess volume</td><td>&gt; 100 L in one usage event</td><td>close valve, <code>EXCESS_VOLUME</code></td></tr>
+    <tr><td>Valve stuck</td><td>flow continues after closing</td><td>try to free it 3 times, then ask the user to close the main valve</td></tr>
+    <tr><td>Sensor fault</td><td>reading &gt; 60 L/min</td><td>alert</td></tr>
+  </table>
+  <p class="muted" style="font-size:19px">Platform analytics: night flow (01:00–05:00), daily quota, stale data, device online/offline.</p>
+  <div class="foot">Smart Water Management</div><div class="num">4</div>
+</section>
+
+<!-- 5 -->
+<section class="slide" style="padding-top:36px">
+  <h1 style="margin-bottom:12px">Architecture: 4 layers</h1>
+  <img class="full" src="architecture.png" alt="architecture" style="max-height:600px">
+  <div class="num">5</div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h1>Hardware and simulation (Wokwi)</h1>
+  <div class="cols">
+    <div>
+      <ul style="font-size:20px">
+        <li><b>ESP32 DevKit-C</b>: Wi-Fi, FreeRTOS, interrupts, flash</li>
+        <li><b>YF-S201 flow sensor</b>: digital pulses, F = 7.5 × Q</li>
+        <li><b>Relay + solenoid valve</b>: NC contact keeps water on if the controller dies</li>
+        <li>LEDs, buzzer, LCD 1602 (I²C), push button</li>
+      </ul>
+      <div class="card" style="margin-top:18px">
+        <p><b>Custom Wokwi chip</b> (C → WebAssembly): Wokwi has no flow sensor, so we built one. Sliders for tap demand
+        and a "valve stuck" fault; the relay really stops the simulated flow.</p>
+      </div>
+    </div>
+    <div><img class="half" src="screenshots/wokwi_circuit.png" alt="Wokwi circuit"></div>
+  </div>
+  <div class="foot">Smart Water Management</div><div class="num">6</div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h1>Connectivity: MQTT, private and reliable</h1>
+  <div class="cols">
+    <div>
+      <table style="font-size:17px">
+        <tr><th>Topic swm/dev01/…</th><th>Dir</th><th>QoS</th></tr>
+        <tr><td>telemetry (2 s + on change)</td><td>↑</td><td>1</td></tr>
+        <tr><td>alert</td><td>↑</td><td>1</td></tr>
+        <tr><td>status (online / Last Will offline)</td><td>↑</td><td>1, retained</td></tr>
+        <tr><td>ack</td><td>↑</td><td>1</td></tr>
+        <tr><td>cmd (valve, reset, mute, ping)</td><td>↓</td><td>1</td></tr>
+        <tr><td>config (thresholds)</td><td>↓</td><td>1, retained</td></tr>
+      </table>
+    </div>
+    <div>
+      <ul style="font-size:20px">
+        <li>Wi-Fi → Wokwi <b>private gateway</b> → local <b>Mosquitto</b>; no public broker</li>
+        <li>Password per client, <b>topic ACL</b>: the device can't send commands or impersonate others</li>
+        <li><b>Last Will</b> reports a dead device in ~22 s</li>
+        <li><b>Persistent session</b>: the broker queues data while the backend restarts</li>
+        <li>JSON with <code>boot</code> id + <code>seq</code> → duplicates and gaps detectable</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">Smart Water Management</div><div class="num">7</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" style="padding-top:36px">
+  <h1 style="margin-bottom:12px">IoT platform: Node-RED + SQLite + Dashboard 2.0</h1>
+  <div class="cols" style="grid-template-columns: 1.55fr 1fr; gap: 30px">
+    <img class="half" src="screenshots/dashboard_live.png" alt="live page">
+    <ul style="font-size:19px">
+      <li>Validation, duplicate filter, clock correction</li>
+      <li>SQLite history: telemetry, alerts, commands (90 days)</li>
+      <li>Pages: <b>Live</b>, <b>History</b>, <b>Alerts</b>, <b>Control</b></li>
+      <li>Remote valve, reset, thresholds, all acknowledged</li>
+      <li>CSV export + JSON status API</li>
+      <li>Flows generated from code, deployed by script</li>
+    </ul>
+  </div>
+  <div class="num">8</div>
+</section>
+
+<!-- 9 -->
+<section class="slide" style="padding-top:36px">
+  <h1 style="margin-bottom:12px">History, alerts and control</h1>
+  <div class="cols3" style="gap:18px">
+    <img class="half" src="screenshots/dashboard_history.png" alt="history">
+    <img class="half" src="screenshots/dashboard_alerts.png" alt="alerts">
+    <img class="half" src="screenshots/dashboard_control.png" alt="control">
+  </div>
+  <div class="num">9</div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h1>Behaviour on failure</h1>
+  <table style="font-size:19px">
+    <tr><th>Failure</th><th>Response</th></tr>
+    <tr><td>Wi-Fi / broker down</td><td>leak rules + valve keep working; 300 samples and 16 alerts buffered, re-sent in order</td></tr>
+    <tr><td>Node-RED restarting</td><td>persistent session: the broker queues QoS 1 messages, so nothing is lost</td></tr>
+    <tr><td>ESP32 crash / power loss</td><td>Last Will → DEVICE_OFFLINE; watchdog reboot; totals, thresholds and an active alarm restored from flash</td></tr>
+    <tr><td>Command while the ESP32 is off</td><td><code>COMMAND_FAILED</code> after 5 s; "close" is sent on reconnect, an old "open" never is</td></tr>
+    <tr><td>Silent device</td><td><code>DATA_STALE</code> after 30 s</td></tr>
+    <tr><td>Impossible readings</td><td><code>SENSOR_FAULT</code> on the edge, <code>INVALID_DATA</code> on the backend, not stored</td></tr>
+    <tr><td>Valve doesn't close</td><td>alarm + <code>VALVE_FAILURE</code> after 5 s; 3 attempts to free it; then <code>VALVE_STUCK</code>: close the main valve by hand</td></tr>
+    <tr><td>Controller loses power</td><td>relay NC contact keeps water <b>on</b>; the valve can then only be closed by hand</td></tr>
+  </table>
+  <div class="foot">Smart Water Management</div><div class="num">10</div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h1>Test scenarios: expected vs actual</h1>
+  <table style="font-size:16px">
+    <tr><th>#</th><th>Scenario</th><th>Expected</th><th>Actual</th><th></th></tr>
+    <tr><td>T1</td><td>Normal use, 6 L/min</td><td>IN_USE, 0.1 L/s, no alert</td><td>6.0 L/min, 0.1 L/s, IDLE after 3 s</td><td class="pass">Pass</td></tr>
+    <tr><td>T2</td><td>Burst, 22 L/min</td><td>alarm after 10 s, valve closes</td><td>BURST at 10 s, flow → 0</td><td class="pass">Pass</td></tr>
+    <tr><td>T3</td><td>Hidden leak, 0.5 L/min</td><td>CONTINUOUS_FLOW after 60 s</td><td>alert at 60 s, valve closed</td><td class="pass">Pass</td></tr>
+    <tr><td>T4</td><td>Return to normal (reset)</td><td>valve opens, IDLE, ack</td><td>ack in 1 s (button + dashboard)</td><td class="pass">Pass</td></tr>
+    <tr><td>T5</td><td>Broker down 60 s</td><td>keeps protecting, no data lost</td><td>all buffered samples stored (after fix)</td><td class="pass">Pass</td></tr>
+    <tr><td>T6</td><td>Device lost</td><td>offline in ≤ 23 s</td><td>offline in ~22 s</td><td class="pass">Pass</td></tr>
+    <tr><td>T7</td><td>Node-RED restart</td><td>no data lost</td><td>seq 1–135 complete, 0 duplicates</td><td class="pass">Pass</td></tr>
+    <tr><td>T8</td><td>Remote control + config</td><td>ack ≤ 1 s; bad values refused</td><td>as expected</td><td class="pass">Pass</td></tr>
+    <tr><td>T9</td><td>Stuck valve, 25 L/min</td><td>alarm, 3 attempts, call for help</td><td>VALVE_FAILURE at 5 s, VALVE_STUCK at 26 s</td><td class="pass">Pass</td></tr>
+    <tr><td>T10</td><td>Stuck valve freed</td><td>flow stops, alarm stays on</td><td>FLOW_STOPPED at 10 s</td><td class="pass">Pass</td></tr>
+    <tr><td>T11</td><td>Excess volume (limit set to 5 L)</td><td>EXCESS_VOLUME, valve closes</td><td>alert at 5.17 L</td><td class="pass">Pass</td></tr>
+    <tr><td>T12</td><td>Reboot during a leak</td><td>valve stays closed</td><td>closed, alarm still on</td><td class="pass">Pass</td></tr>
+    <tr><td>T13</td><td>Commands while the ESP32 is off</td><td>user told; only "close" sent later</td><td>alert at 5 s, valve closed on reconnect</td><td class="pass">Pass</td></tr>
+  </table>
+  <div class="foot">Smart Water Management</div><div class="num">11</div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h1>What the failure tests taught us</h1>
+  <div class="cols">
+    <div class="card">
+      <h2>T5, first run: data lost</h2>
+      <p>The ESP32 re-sent its 15 buffered samples correctly, but Node-RED reconnected 14 s later. With QoS 0 and a clean
+         session, the broker had nobody to give them to.</p>
+      <p><b>Fix:</b> QoS 1 telemetry + a persistent backend session, so the broker queues the data.</p>
+    </div>
+    <div class="card">
+      <h2>T5, second run: duplicates and ordering</h2>
+      <p>QoS 1 is "at least once" and queued messages arrive out of order. The duplicate filter collided across reboots.</p>
+      <p><b>Fix:</b> random <code>boot</code> id + <code>seq</code>; litres counted from the highest meter reading. Covered by unit tests.</p>
+    </div>
+  </div>
+  <div class="foot">Smart Water Management</div><div class="num">12</div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h1>Automation: 60 checks, one command</h1>
+  <p><code>bash scripts/run_tests.sh</code></p>
+  <div class="cols3" style="margin-top:20px; grid-template-columns: repeat(4, 1fr)">
+    <div class="card"><div class="big">17</div><p><b>Firmware rules</b><br>the real C++ leak rules on the PC: burst, continuous flow, volume, stuck valve, reboot</p></div>
+    <div class="card"><div class="big">7</div><p><b>Broker security</b><br>no anonymous access, ACL blocks a device from sending commands or impersonating another</p></div>
+    <div class="card"><div class="big">10</div><p><b>End to end</b><br>MQTT → Node-RED → SQLite / HTTP: storage, duplicates, invalid data, alerts, Last Will, CSV export</p></div>
+    <div class="card"><div class="big">26</div><p><b>Function units</b><br>the deployed Node-RED code: reboots, out-of-order samples, commands to a switched-off device</p></div>
+  </div>
+  <p class="muted" style="margin-top:22px">Plus <code>scripts/check_gaps.py</code>: proves that no sample is missing after an outage.</p>
+  <div class="foot">Smart Water Management</div><div class="num">13</div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h1>Live demonstration</h1>
+  <ol style="font-size:23px; line-height:1.6">
+    <li>Normal use: slider to 6 L/min, watch the Live page and the LCD</li>
+    <li>Burst: 25 L/min → valve closes after 10 s, alarm, alert</li>
+    <li>Tap to 0, reset from the dashboard → valve opens, ack</li>
+    <li><b>Stuck valve:</b> fault slider to 1, 25 L/min → 3 attempts, then “close the main valve by hand”; slider back to 0 → flow stops, reset</li>
+    <li>History page, alerts table, CSV export</li>
+  </ol>
+  <p class="muted" style="margin-top:18px">Hidden leak, broker outage and reboot take longer: results on slide 11, details in the report (Appendix D).</p>
+  <div class="foot">Smart Water Management</div><div class="num">14</div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h1>Challenges and future work</h1>
+  <div class="cols">
+    <div>
+      <h2>Challenges</h2>
+      <ul style="font-size:20px">
+        <li>No flow sensor in Wokwi → own chip in C/WebAssembly</li>
+        <li>Fully private setup with the Wokwi private gateway</li>
+        <li>Reliable delivery: QoS, sessions, duplicates, ordering, clock drift</li>
+        <li>Pulse resolution: 1 pulse/s = 0.13 L/min</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Next steps</h2>
+      <ul style="font-size:20px">
+        <li>Physical prototype (YF-S201 + 12 V valve)</li>
+        <li>Buffers in flash; pressure sensor</li>
+        <li>Learn normal usage (anomaly detection)</li>
+        <li>TLS + device certificates; OTA updates</li>
+        <li>Telegram / e-mail notifications; multiple devices</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">Smart Water Management</div><div class="num">15</div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h1>Team contributions</h1>
+  <table style="font-size:20px">
+    <tr><th style="width:22%">Member</th><th>Work</th></tr>
+    <tr><td><b>Hamza Nasser</b></td><td>Wokwi circuit, custom flow-sensor chip, ESP32 firmware (sensor ISR, leak detector, state machine, MQTT, offline buffering, watchdog), edge tests</td></tr>
+    <tr><td><b>Osaid Motawi</b></td><td>Mosquitto + ACL, Node-RED backend (validation, analytics, SQLite), Dashboard 2.0, automated tests, failure tests</td></tr>
+    <tr><td><b>Both</b></td><td>problem definition, architecture, README, report, presentation</td></tr>
+  </table>
+  <p style="margin-top:60px; font-size:40px; color:#0b4f6c; font-weight:700; text-align:center">Thank you. Questions?</p>
+  <div class="foot">Smart Water Management</div><div class="num">16</div>
+</section>
+
+</body>
+</html>

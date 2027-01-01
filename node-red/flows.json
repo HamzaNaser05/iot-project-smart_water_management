@@ -1,0 +1,2907 @@
+[
+  {
+    "id": "ceb8885a255bfb14",
+    "type": "mqtt-broker",
+    "name": "Local Mosquitto (private)",
+    "broker": "127.0.0.1",
+    "port": "1883",
+    "clientid": "nodered-swm-backend",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "30",
+    "cleansession": false,
+    "autoUnsubscribe": true,
+    "birthTopic": "swm/backend/status",
+    "birthQos": "1",
+    "birthRetain": "true",
+    "birthPayload": "online",
+    "birthMsg": {},
+    "closeTopic": "swm/backend/status",
+    "closeQos": "1",
+    "closeRetain": "true",
+    "closePayload": "offline",
+    "closeMsg": {},
+    "willTopic": "swm/backend/status",
+    "willQos": "1",
+    "willRetain": "true",
+    "willPayload": "offline",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "0352a8acc949c7df",
+    "type": "sqlitedb",
+    "db": "__DB_PATH__",
+    "mode": "RWC"
+  },
+  {
+    "id": "5b598447a60b825b",
+    "type": "ui-base",
+    "name": "Smart Water",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false,
+    "allowDebugView": false
+  },
+  {
+    "id": "18ddcb1daf7a3e86",
+    "type": "ui-theme",
+    "name": "Water theme",
+    "colors": {
+      "surface": "#0b4f6c",
+      "primary": "#0b7fab",
+      "bgPage": "#eef5f9",
+      "groupBg": "#ffffff",
+      "groupOutline": "#cfe3ec"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "8px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "fa82afd7b3401b26",
+    "type": "ui-page",
+    "name": "Live",
+    "ui": "5b598447a60b825b",
+    "path": "/live",
+    "icon": "water",
+    "layout": "grid",
+    "theme": "18ddcb1daf7a3e86",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "75fa690d822b9b74",
+    "type": "ui-page",
+    "name": "History",
+    "ui": "5b598447a60b825b",
+    "path": "/history",
+    "icon": "chart-line",
+    "layout": "grid",
+    "theme": "18ddcb1daf7a3e86",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "order": 2,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "349a799482f0c3cc",
+    "type": "ui-page",
+    "name": "Alerts",
+    "ui": "5b598447a60b825b",
+    "path": "/alerts",
+    "icon": "alert",
+    "layout": "grid",
+    "theme": "18ddcb1daf7a3e86",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "order": 3,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "053974cc5f9faa13",
+    "type": "ui-page",
+    "name": "Control",
+    "ui": "5b598447a60b825b",
+    "path": "/control",
+    "icon": "tune",
+    "layout": "grid",
+    "theme": "18ddcb1daf7a3e86",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "order": 4,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "f86ebc58437f05f9",
+    "type": "ui-group",
+    "name": "Flow now",
+    "page": "fa82afd7b3401b26",
+    "width": "4",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "a1bb82d61d7b02f8",
+    "type": "ui-group",
+    "name": "Device",
+    "page": "fa82afd7b3401b26",
+    "width": "4",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "d34757d1337dfcda",
+    "type": "ui-group",
+    "name": "Consumption",
+    "page": "fa82afd7b3401b26",
+    "width": "4",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "333cc6ffcb1344ad",
+    "type": "ui-group",
+    "name": "Live flow (last 10 min)",
+    "page": "fa82afd7b3401b26",
+    "width": "12",
+    "height": "1",
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "87a353da625cd593",
+    "type": "ui-group",
+    "name": "Range & summary",
+    "page": "75fa690d822b9b74",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "1c80dfe9bbdfe91a",
+    "type": "ui-group",
+    "name": "Flow history (L/min)",
+    "page": "75fa690d822b9b74",
+    "width": "12",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "3bed4f54a0923369",
+    "type": "ui-group",
+    "name": "Daily consumption (L)",
+    "page": "75fa690d822b9b74",
+    "width": "12",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "5aa72681610756c0",
+    "type": "ui-group",
+    "name": "Alert log",
+    "page": "349a799482f0c3cc",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "bebdcacc0d4be0fd",
+    "type": "ui-group",
+    "name": "Export logged data (CSV)",
+    "page": "349a799482f0c3cc",
+    "width": "12",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "632ebf1127e59bd5",
+    "type": "ui-group",
+    "name": "Valve & alarm",
+    "page": "053974cc5f9faa13",
+    "width": "4",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "903394e16da4ce55",
+    "type": "ui-group",
+    "name": "Device thresholds (edge)",
+    "page": "053974cc5f9faa13",
+    "width": "4",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "b071db89f0bf145f",
+    "type": "ui-group",
+    "name": "Backend analytics",
+    "page": "053974cc5f9faa13",
+    "width": "4",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "66539e79a88db57b",
+    "type": "ui-group",
+    "name": "Command log",
+    "page": "053974cc5f9faa13",
+    "width": "12",
+    "height": "1",
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "b265a3cc977c22f5",
+    "type": "tab",
+    "label": "SWM · Backend",
+    "disabled": false,
+    "info": "MQTT ingest → validation → SQLite storage, backend analytics, alerts, HTTP API."
+  },
+  {
+    "id": "bd022e0498a207f0",
+    "type": "tab",
+    "label": "SWM · Dashboard",
+    "disabled": false,
+    "info": "Dashboard 2.0 pages and the downlink (commands / config) to the ESP32."
+  },
+  {
+    "id": "d38100c634f572ba",
+    "type": "comment",
+    "z": "b265a3cc977c22f5",
+    "name": "① Telemetry ingest: validate → enrich → store → live",
+    "info": "Every message on swm/<device>/telemetry is validated, the consumed litres since the previous sample are computed (handles device restarts), night-time flow is analysed, then the row is stored in SQLite and the latest snapshot is pushed to the dashboard.",
+    "x": 190,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "daaa4ccc247e8380",
+    "type": "mqtt in",
+    "z": "b265a3cc977c22f5",
+    "name": "swm/+/telemetry",
+    "topic": "swm/+/telemetry",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "ceb8885a255bfb14",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "d677168902507327"
+      ]
+    ]
+  },
+  {
+    "id": "d677168902507327",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "Validate + enrich + night-flow analytic",
+    "func": "// Validate + enrich one telemetry message from an ESP32 node.\n// Outputs: 1 -> SQLite insert, 2 -> live dashboard, 3 -> backend alert, 4 -> reload live chart (after a backlog flush)\nconst d = msg.payload;\nconst device = msg.topic.split('/')[1];\nconst now = Date.now();\nconst isNum = (v) => typeof v === 'number' && Number.isFinite(v);\n\n// ---- 1. validation (reject impossible / malformed data instead of storing it)\nconst problems = [];\nif (typeof d !== 'object' || d === null) problems.push('payload is not a JSON object');\nelse {\n    if (!isNum(d.flow) || d.flow < 0 || d.flow > 60) problems.push('flow out of range');\n    if (!isNum(d.total) || d.total < 0) problems.push('total invalid');\n    if (!['IDLE', 'IN_USE', 'ALARM'].includes(d.state)) problems.push('unknown state');\n    if (!['open', 'closed'].includes(d.valve)) problems.push('unknown valve state');\n    if (d.valve_fault !== undefined && !['none', 'retrying', 'stuck'].includes(d.valve_fault)) problems.push('unknown valve fault');\n}\nif (problems.length) {\n    node.status({ fill: 'red', shape: 'ring', text: 'rejected: ' + problems[0] });\n    return [null, null, { payload: { device, ts: now, type: 'INVALID_DATA', origin: 'backend',\n        details: problems.join('; ') + ' | ' + JSON.stringify(d).slice(0, 160) } }, null];\n}\n\n// ---- 1b. QoS 1 is \"at least once\": drop a message we have already stored (same boot uptime + seq)\nconst msgKey = `${d.boot ?? 'x'}-${d.seq}-${d.boot === undefined ? d.up : ''}`;\nconst seen = context.get('seen_' + device) || [];\nif (seen.includes(msgKey)) { node.status({ fill: 'grey', shape: 'ring', text: 'duplicate dropped' }); return null; }\nseen.push(msgKey);\nif (seen.length > 200) seen.shift();\ncontext.set('seen_' + device, seen);\n\n// ---- 2. enrichment\n// Timestamps: a live sample is stamped with its arrival time and teaches us the device clock offset\n// (the Wokwi simulation runs slower than real time, so the device clock drifts). A buffered sample\n// (sent late after an outage) gets its device time corrected by that offset.\nconst devTs = d.ts > 1700000000 ? d.ts * 1000 : null;\nlet ts = now;\nif (!d.buffered && devTs) global.set('clockOffset_' + device, now - devTs);\nconst offset = global.get('clockOffset_' + device);\nif (d.buffered && devTs && offset !== undefined) ts = Math.min(devTs + offset, now);\n// Litres consumed = growth of the highest meter reading seen in this boot. Robust to QoS 1\n// re-deliveries arriving out of order (an older sample adds 0) and to device restarts.\nconst meterKey = 'meter_' + device;\nlet meter = context.get(meterKey);\nlet delta = 0;\nif (!meter) {\n    meter = { boot: d.boot, max: d.total };              // backend just started: count from here\n} else if (d.boot !== undefined && d.boot !== meter.boot) {\n    // device restarted: its meter either continued (saved in flash) or restarted from 0\n    const base = d.total >= meter.max ? meter.max : 0;\n    meter = { boot: d.boot, max: base };\n}\nif (d.total > meter.max) {\n    delta = d.total - meter.max;\n    meter.max = d.total;\n}\ncontext.set(meterKey, meter);\ndelta = Math.round(delta * 1000) / 1000;\n\nconst row = { device, ts, received: now, boot: d.boot ?? null, seq: d.seq ?? null, flow: d.flow, total: d.total, delta_l: delta,\n              event_l: d.event_l ?? 0, state: d.state, valve: d.valve, rssi: d.rssi ?? null,\n              buffered: d.buffered ? 1 : 0 };\nconst dbMsg = { params: Object.fromEntries(Object.entries(row).map(([k, v]) => ['$' + k, v])) };\n\n// ---- 3. backend analytic: water moving during the night window = probable hidden leak\nconst cfg = global.get('backendCfg') || { dailyQuotaL: 500, nightStart: 1, nightEnd: 5 };\nconst h = new Date(ts).getHours();\nconst inNight = cfg.nightStart <= cfg.nightEnd\n    ? (h >= cfg.nightStart && h < cfg.nightEnd)\n    : (h >= cfg.nightStart || h < cfg.nightEnd);       // window across midnight, e.g. 23 -> 5\nconst night = context.get('night_' + device) || { run: 0, lastAlert: 0 };\nlet alertMsg = null;\nif (inNight && d.flow >= 0.2) {\n    night.run++;\n    if (night.run >= 3 && now - night.lastAlert > 3600e3) {\n        night.lastAlert = now;\n        alertMsg = { payload: { device, ts, type: 'NIGHT_FLOW', origin: 'backend', flow: d.flow,\n            details: `water flowing inside the night window ${cfg.nightStart}:00-${cfg.nightEnd}:00` } };\n    }\n} else night.run = 0;\ncontext.set('night_' + device, night);\n\n// ---- 4. live snapshot (buffered samples are history: they must not overwrite \"now\")\nconst snap = global.get('device_' + device) || { device };\nsnap.lastSeen = now;\nsnap.online = true;\nsnap.stale = false;\nif (!d.buffered) Object.assign(snap, row, { valve_fault: d.valve_fault ?? 'none' });   // live only, not a DB column\nglobal.set('device_' + device, snap);\n\nnode.status({ fill: d.state === 'ALARM' ? 'red' : 'green', shape: 'dot',\n              text: `${d.flow} L/min · ${d.state}${d.buffered ? ' · buffered' : ''}` });\nreturn [dbMsg, d.buffered ? null : { topic: 'telemetry', payload: snap }, alertMsg,\n        d.buffered ? { payload: 'reload' } : null];",
+    "outputs": 4,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 100,
+    "wires": [
+      [
+        "d7601bc1003248f7"
+      ],
+      [
+        "a0d19d1c2e7bc7c1"
+      ],
+      [
+        "5a37689b41f7bae8"
+      ],
+      [
+        "9ba16aca0611ba5d"
+      ]
+    ]
+  },
+  {
+    "id": "d7601bc1003248f7",
+    "type": "sqlite",
+    "z": "b265a3cc977c22f5",
+    "mydb": "0352a8acc949c7df",
+    "sqlquery": "prepared",
+    "sql": "INSERT INTO telemetry (device, ts, received, boot, seq, flow, total, delta_l, event_l, state, valve, rssi, buffered) VALUES ($device, $ts, $received, $boot, $seq, $flow, $total, $delta_l, $event_l, $state, $valve, $rssi, $buffered)",
+    "name": "INSERT telemetry",
+    "x": 700,
+    "y": 60,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a0d19d1c2e7bc7c1",
+    "type": "link out",
+    "z": "b265a3cc977c22f5",
+    "name": "to dashboard: live",
+    "mode": "link",
+    "links": [
+      "27c4a7e80b5c0d6d"
+    ],
+    "x": 655,
+    "y": 100
+  },
+  {
+    "id": "9ba16aca0611ba5d",
+    "type": "trigger",
+    "z": "b265a3cc977c22f5",
+    "name": "after backlog flush (3 s quiet)",
+    "op1": "",
+    "op2": "reload",
+    "op1type": "nul",
+    "op2type": "str",
+    "duration": "3",
+    "extend": true,
+    "overrideDelay": false,
+    "units": "s",
+    "reset": "",
+    "bytopic": "all",
+    "topic": "topic",
+    "outputs": 1,
+    "x": 700,
+    "y": 180,
+    "wires": [
+      [
+        "1446bd28e598e69f"
+      ]
+    ]
+  },
+  {
+    "id": "1446bd28e598e69f",
+    "type": "link out",
+    "z": "b265a3cc977c22f5",
+    "name": "to dashboard: reload chart",
+    "mode": "link",
+    "links": [
+      "2bfde4ad8aafafb2"
+    ],
+    "x": 895,
+    "y": 180
+  },
+  {
+    "id": "c490883439a35ec9",
+    "type": "comment",
+    "z": "b265a3cc977c22f5",
+    "name": "② Alerts: edge alerts + backend alerts → SQLite → dashboard",
+    "info": "",
+    "x": 170,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "e3af8e4b79dd241c",
+    "type": "mqtt in",
+    "z": "b265a3cc977c22f5",
+    "name": "swm/+/alert",
+    "topic": "swm/+/alert",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "ceb8885a255bfb14",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 320,
+    "wires": [
+      [
+        "5d80af12644e86f0"
+      ]
+    ]
+  },
+  {
+    "id": "5d80af12644e86f0",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "Edge alert → record",
+    "func": "// Normalise an alert raised by the ESP32 (edge) into an alert record\nconst d = msg.payload || {};\nconst device = msg.topic.split('/')[1];\nconst offset = global.get('clockOffset_' + device);   // learnt from live telemetry\nconst late = d.buffered && d.ts > 1700000000 && offset !== undefined;\nmsg.payload = {\n    device,\n    ts: late ? Math.min(d.ts * 1000 + offset, Date.now()) : Date.now(),\n    type: d.type || 'UNKNOWN', origin: 'edge',\n    flow: d.flow ?? null, duration_s: d.duration_s ?? null, event_l: d.event_l ?? null,\n    action: d.action || 'NONE', source: d.source || null,\n    details: [{ VALVE_FAILURE: 'valve closed but water still flows: the device is trying to free it',\n                VALVE_STUCK: 'the valve cannot stop the water: CLOSE THE MAIN VALVE BY HAND',\n                FLOW_STOPPED: 'the water has stopped after a valve fault; check the valve, then reset the alarm' }[d.type],\n              d.buffered ? 'delivered late (was buffered on the device while offline)' : null]\n        .filter(Boolean).join('; ') || null,\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 320,
+    "wires": [
+      [
+        "5a37689b41f7bae8"
+      ]
+    ]
+  },
+  {
+    "id": "05e92949027354f7",
+    "type": "mqtt in",
+    "z": "b265a3cc977c22f5",
+    "name": "swm/+/status",
+    "topic": "swm/+/status",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "ceb8885a255bfb14",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 380,
+    "wires": [
+      [
+        "870ca692be0e87ea"
+      ]
+    ]
+  },
+  {
+    "id": "870ca692be0e87ea",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "Online / offline (LWT)",
+    "func": "// Device online/offline (retained \"online\" + Last Will \"offline\")\nif (msg.payload !== 'online' && msg.payload !== 'offline') return null;   // cleared retained message\nconst device = msg.topic.split('/')[1];\nif (device === 'backend') return null;   // Node-RED's own birth/will message (swm/backend/status), not a device\nconst online = msg.payload === 'online';\nconst snap = global.get('device_' + device) || { device };\nconst was = snap.online;\nsnap.online = online;\nsnap.statusChangedAt = Date.now();\nif (!online) snap.stale = false;\nglobal.set('device_' + device, snap);\nnode.status({ fill: online ? 'green' : 'red', shape: 'dot', text: device + ' ' + msg.payload });\nlet alert = null;\nconst type = online ? 'DEVICE_ONLINE' : 'DEVICE_OFFLINE';\nconst last = context.get('lastAlert_' + device) || {};\nconst repeat = last.type === type && Date.now() - last.at < 10000;   // same event delivered twice (e.g. broker restart)\nif (was !== undefined && was !== online && !repeat) {\n    context.set('lastAlert_' + device, { type, at: Date.now() });\n    alert = { payload: { device, ts: Date.now(), type, origin: 'backend',\n        details: online ? 'device (re)connected to the broker' : 'Last Will received: device lost its connection' } };\n}\nreturn [alert, { topic: 'status', payload: snap }];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 380,
+    "wires": [
+      [
+        "5a37689b41f7bae8"
+      ],
+      [
+        "a0d19d1c2e7bc7c1"
+      ]
+    ]
+  },
+  {
+    "id": "5808bb422ff473eb",
+    "type": "inject",
+    "z": "b265a3cc977c22f5",
+    "name": "every 5 s",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 440,
+    "wires": [
+      [
+        "df22cd1b1ea80f16"
+      ]
+    ]
+  },
+  {
+    "id": "df22cd1b1ea80f16",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "Stale-data watchdog (30 s)",
+    "func": "// Broker still says \"online\" but no telemetry for 30 s -> firmware stuck / data path broken\nconst now = Date.now();\nconst out = [[], []];\nfor (const key of global.keys().filter((k) => k.startsWith('device_'))) {\n    const s = global.get(key);\n    if (!s.online || !s.lastSeen) continue;\n    if (now - s.lastSeen > 30000 && !s.stale) {\n        s.stale = true;\n        global.set(key, s);\n        out[0].push({ payload: { device: s.device, ts: now, type: 'DATA_STALE', origin: 'backend',\n            details: `no telemetry for ${Math.round((now - s.lastSeen) / 1000)} s while connected` } });\n        out[1].push({ topic: 'status', payload: s });\n    }\n}\nreturn out;",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 440,
+    "wires": [
+      [
+        "5a37689b41f7bae8"
+      ],
+      [
+        "a0d19d1c2e7bc7c1"
+      ]
+    ]
+  },
+  {
+    "id": "c092e5fe68651886",
+    "type": "inject",
+    "z": "b265a3cc977c22f5",
+    "name": "every 15 s",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "15",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 500,
+    "wires": [
+      [
+        "ebf26b6dc9ab191c"
+      ]
+    ]
+  },
+  {
+    "id": "ebf26b6dc9ab191c",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "query today's consumption",
+    "func": "const start = new Date(); start.setHours(0, 0, 0, 0);\nmsg.topic = `SELECT device, ROUND(SUM(delta_l), 2) AS today, ROUND(MAX(flow), 2) AS peak, COUNT(*) AS samples\n             FROM telemetry WHERE ts >= ${start.getTime()} GROUP BY device`;\nmsg.payload = [];\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 500,
+    "wires": [
+      [
+        "ccc58d60604d9f16"
+      ]
+    ]
+  },
+  {
+    "id": "ccc58d60604d9f16",
+    "type": "sqlite",
+    "z": "b265a3cc977c22f5",
+    "mydb": "0352a8acc949c7df",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "SQL today",
+    "x": 570,
+    "y": 500,
+    "wires": [
+      [
+        "9a772e584e79afee"
+      ]
+    ]
+  },
+  {
+    "id": "9a772e584e79afee",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "Daily total + quota analytic",
+    "func": "// Daily consumption per device + quota analytic (one alert per device per day)\nconst cfg = global.get('backendCfg') || { dailyQuotaL: 500 };\nconst day = new Date().toDateString();\nconst out = [[], []];\nfor (const r of msg.payload) {\n    const key = 'device_' + r.device;\n    const s = global.get(key) || { device: r.device };\n    s.todayL = r.today || 0;\n    s.todayPeak = r.peak || 0;\n    global.set(key, s);\n    out[1].push({ topic: 'status', payload: s });\n    const flag = `quota_${r.device}_${day}`;\n    if (s.todayL > cfg.dailyQuotaL && !context.get(flag)) {\n        context.set(flag, true);\n        out[0].push({ payload: { device: r.device, ts: Date.now(), type: 'DAILY_QUOTA', origin: 'backend',\n            details: `today ${s.todayL} L > quota ${cfg.dailyQuotaL} L` } });\n    }\n}\nreturn out;",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 780,
+    "y": 500,
+    "wires": [
+      [
+        "5a37689b41f7bae8"
+      ],
+      [
+        "a0d19d1c2e7bc7c1"
+      ]
+    ]
+  },
+  {
+    "id": "5a37689b41f7bae8",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "Alert sink",
+    "func": "// Single entry point for every alert (edge + backend): store it and notify the dashboard\nconst a = msg.payload;\nconst row = {\n    device: a.device, ts: a.ts || Date.now(), received: Date.now(), type: a.type, origin: a.origin || 'backend',\n    flow: a.flow ?? null, duration_s: a.duration_s ?? null, event_l: a.event_l ?? null,\n    action: a.action || 'NONE', source: a.source || null, details: a.details || null,\n};\nconst severity = a.severity || {\n    BURST: 'critical', CONTINUOUS_FLOW: 'critical', EXCESS_VOLUME: 'critical', VALVE_FAILURE: 'critical',\n    VALVE_STUCK: 'critical',\n    NIGHT_FLOW: 'warning', DAILY_QUOTA: 'warning', DEVICE_OFFLINE: 'warning', DATA_STALE: 'warning',\n    SENSOR_FAULT: 'warning', INVALID_DATA: 'warning', COMMAND_FAILED: 'warning',\n}[row.type] || 'info';\nrow.severity = severity;\nconst dbMsg = { params: Object.fromEntries(Object.entries(row).map(([k, v]) => ['$' + k, v])) };\nnode.status({ fill: severity === 'critical' ? 'red' : severity === 'warning' ? 'yellow' : 'blue', shape: 'dot',\n              text: `${row.type} (${row.origin})` });\nreturn [dbMsg, { topic: 'alert', payload: row }];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 700,
+    "y": 340,
+    "wires": [
+      [
+        "e127e5723134af88"
+      ],
+      [
+        "0e1ec9dc837ac6f9"
+      ]
+    ]
+  },
+  {
+    "id": "e127e5723134af88",
+    "type": "sqlite",
+    "z": "b265a3cc977c22f5",
+    "mydb": "0352a8acc949c7df",
+    "sqlquery": "prepared",
+    "sql": "INSERT INTO alerts (device, ts, received, type, origin, severity, flow, duration_s, event_l, action, source, details) VALUES ($device, $ts, $received, $type, $origin, $severity, $flow, $duration_s, $event_l, $action, $source, $details)",
+    "name": "INSERT alert",
+    "x": 950,
+    "y": 320,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "0e1ec9dc837ac6f9",
+    "type": "link out",
+    "z": "b265a3cc977c22f5",
+    "name": "to dashboard: alert",
+    "mode": "link",
+    "links": [
+      "6acce1470f321017"
+    ],
+    "x": 915,
+    "y": 360
+  },
+  {
+    "id": "4a7dd1ec2b78b1c6",
+    "type": "comment",
+    "z": "b265a3cc977c22f5",
+    "name": "③ Commands: send → wait for the ack → confirmed / no response / waiting",
+    "info": "",
+    "x": 190,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "45c27968d08512cc",
+    "type": "mqtt in",
+    "z": "b265a3cc977c22f5",
+    "name": "swm/+/ack",
+    "topic": "swm/+/ack",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "ceb8885a255bfb14",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 630,
+    "wires": [
+      [
+        "1f6985309fbb7343"
+      ]
+    ]
+  },
+  {
+    "id": "ab4159ff24cc5087",
+    "type": "link in",
+    "z": "b265a3cc977c22f5",
+    "name": "from dashboard: command",
+    "links": [
+      "dc72ba863b379eca"
+    ],
+    "x": 195,
+    "y": 670,
+    "wires": [
+      [
+        "1f6985309fbb7343"
+      ]
+    ]
+  },
+  {
+    "id": "61d76ca7a025c4ed",
+    "type": "inject",
+    "z": "b265a3cc977c22f5",
+    "name": "every 1 s",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "tick",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 710,
+    "wires": [
+      [
+        "1f6985309fbb7343"
+      ]
+    ]
+  },
+  {
+    "id": "755434a8fb52ef92",
+    "type": "inject",
+    "z": "b265a3cc977c22f5",
+    "name": "3 s after start",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "3",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 590,
+    "wires": [
+      [
+        "6944ea0ffadd7731"
+      ]
+    ]
+  },
+  {
+    "id": "6944ea0ffadd7731",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "open commands",
+    "func": "// After a Node-RED restart: reload the commands that were still open\nmsg.topic = `SELECT device, ts, command, payload FROM commands WHERE direction = 'sent'\n             AND result IN ('awaiting reply', 'waiting for device') ORDER BY ts`;\nmsg.payload = [];\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 340,
+    "y": 590,
+    "wires": [
+      [
+        "9ddb6563313f5049"
+      ]
+    ]
+  },
+  {
+    "id": "9ddb6563313f5049",
+    "type": "sqlite",
+    "z": "b265a3cc977c22f5",
+    "mydb": "0352a8acc949c7df",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "SQL open commands",
+    "x": 500,
+    "y": 590,
+    "wires": [
+      [
+        "50c263ad9271f970"
+      ]
+    ]
+  },
+  {
+    "id": "50c263ad9271f970",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "→ tracker",
+    "func": "return { topic: 'restore', payload: msg.payload || [] };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 660,
+    "y": 590,
+    "wires": [
+      [
+        "1f6985309fbb7343"
+      ]
+    ]
+  },
+  {
+    "id": "1f6985309fbb7343",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "Command tracker",
+    "func": "// Every command ends in a clear result: confirmed, refused, NO RESPONSE, not sent, or waiting for the device.\n//  * no ack within 5 s           -> NO RESPONSE + COMMAND_FAILED alert\n//  * \"close\" is never forgotten  -> sent again when the device is back (closing late is safe)\n//  * open/reset/mute/ping        -> never sent later (an old \"open\" could restart a leak)\n//  * thresholds                  -> retained by the broker, the device reads them when it reconnects\nconst TIMEOUT = 5000, KEEP = 600000;\nconst now = Date.now();\nconst cmds = context.get('cmds') || {};          // key -> { id, device, command, payload, state, at, tries }\nconst out = [[], [], [], [], [], []];            // mqtt, INSERT, UPDATE, alert, toast, live snapshot\nconst changed = new Set();\nconst names = { close: 'Close valve', open: 'Open valve', reset: 'Reset alarm', mute: 'Mute buzzer',\n                ping: 'Ping device', config: 'Thresholds' };\nconst isOpen = (c) => c.state === 'inflight' || c.state === 'queued';\nconst toast = (text) => out[4].push({ topic: 'toast', payload: text });\nconst params = (c, result) => ({ params: { $device: c.device, $ts: c.id, $result: result } });\nfunction setState(c, state, result) {\n    c.state = state;\n    if (state === 'done') c.doneAt = now;\n    out[2].push(params(c, result));\n    changed.add(c.device);\n}\nfunction publish(c) {\n    c.state = 'inflight'; c.at = now; c.tries = (c.tries || 0) + 1;\n    out[0].push(c.command === 'config'\n        ? { topic: `swm/${c.device}/config`, payload: c.payload, qos: 1, retain: true }\n        : { topic: `swm/${c.device}/cmd`, payload: { ...c.payload, id: String(c.id) }, qos: 1, retain: false });\n}\n// The ack only says \"I applied what the broker gave me\". Is that really what the user asked for? (A message\n// published while the broker itself was down is lost, and the device would then confirm the OLD thresholds.)\nfunction sameConfig(c) {\n    const kept = global.get('deviceConfig') || {};\n    return Object.keys(c.payload).every((k) => kept[k] === c.payload[k]);\n}\nfunction confirm(c, d) {\n    const ok = !/invalid|rejected/.test(d.result);\n    setState(c, 'done', `${ok ? 'confirmed' : 'refused'}: ${d.result}`);\n    toast(`${ok ? '✅' : '❌'} ${c.device} confirmed ${d.cmd}: ${d.result} (state ${d.state}, valve ${d.valve})`);\n}\n\nif (msg.topic === 'send') {\n    const { device, command, payload } = msg;\n    const mine = Object.values(cmds).filter((c) => c.device === device && isOpen(c));\n    // A newer valve command (or new thresholds) replaces the older one. \"reset\" also opens the valve.\n    const group = command === 'config' ? ['config'] : ['close', 'open', 'reset'];\n    const replaced = group.includes(command) ? mine.filter((c) => group.includes(c.command)) : [];\n    const cancelled = replaced.some((c) => c.command === 'close' && c.state === 'queued') && command !== 'close';\n    for (const c of replaced) setState(c, 'done', `replaced by ${command}`);\n\n    let id = now;\n    while (cmds[device + id]) id++;\n    const c = { id, device, command, payload, at: now, tries: 0 };\n    cmds[device + id] = c;\n    const offline = (global.get('device_' + device) || {}).online === false;\n    let result = 'awaiting reply';\n    if (!offline) {\n        publish(c);\n        toast(`📤 \"${names[command]}\" sent to ${device}, waiting for confirmation…`);\n    } else if (command === 'config') {\n        publish(c);\n        c.state = 'queued';\n        result = 'waiting for device';\n        toast(`⏳ ${device} is offline. The thresholds are saved and will be applied when it reconnects.`);\n    } else if (command === 'close') {\n        c.state = 'queued';\n        result = 'waiting for device';\n        toast(`⚠️ ${device} is OFFLINE: the valve did not move. It will be closed when the device is back. ` +\n              'If this is urgent, close the main valve by hand.');\n    } else {\n        c.state = 'done'; c.doneAt = now;\n        result = 'not sent: device offline';\n        toast(`❌ ${device} is OFFLINE: \"${names[command]}\" was not sent.` +\n              (cancelled ? ' The waiting \"Close valve\" is cancelled.' : ''));\n    }\n    out[1].push({ params: { $device: device, $ts: id, $direction: 'sent', $command: command,\n                            $payload: JSON.stringify(payload), $result: result } });\n    changed.add(device);\n} else if (msg.topic === 'restore') {\n    for (const r of msg.payload) {\n        if (cmds[r.device + r.ts]) continue;\n        const c = { id: r.ts, device: r.device, command: r.command, payload: JSON.parse(r.payload), at: r.ts, tries: 0 };\n        cmds[r.device + r.ts] = c;\n        const newer = Object.values(cmds).some((o) => o !== c && o.device === c.device && o.id > c.id &&\n                                                      ['close', 'open', 'reset'].includes(o.command));\n        if (c.command === 'config' && (context.get('cfgAck_' + c.device) || 0) > c.id && sameConfig(c)) setState(c, 'done', 'confirmed: applied');\n        else if (c.command === 'config' || (c.command === 'close' && !newer)) setState(c, 'queued', 'waiting for device');\n        else setState(c, 'done', newer && c.command === 'close' ? 'replaced' : 'NO RESPONSE');\n    }\n} else if (/\\/ack$/.test(msg.topic || '')) {\n    const d = msg.payload || {};\n    const device = msg.topic.split('/')[1];\n    const kinds = d.cmd === 'valve' ? [{ closed: 'close', opened: 'open' }[d.result]] : [d.cmd];\n    if (d.cmd === 'config') context.set('cfgAck_' + device, now);\n    // Commands are matched by id. Threshold acks (and older firmware) have none: take the newest open one.\n    const c = d.id ? cmds[device + d.id]\n        : Object.values(cmds).filter((o) => o.device === device && isOpen(o) && kinds.includes(o.command))\n            .sort((a, b) => b.id - a.id)[0];\n    if (c && c.command === 'config' && !sameConfig(c)) {\n        publish(c);                                          // old thresholds were applied: send ours again\n        out[2].push(params(c, 'awaiting reply'));\n        changed.add(device);\n    } else if (c) {\n        if (!c.acked) { c.acked = true; confirm(c, d); }     // also when the ack is late; a repeated ack is ignored\n    } else {\n        if (d.id) out[2].push({ params: { $device: device, $ts: Number(d.id) || 0, $result: `confirmed: ${d.result}` } });\n        out[1].push({ params: { $device: device, $ts: now, $direction: 'ack', $command: d.cmd || '?',\n                                $payload: JSON.stringify(d), $result: d.result || '?' } });\n        toast(`✅ ${device}: ${d.cmd} ${d.result}`);\n    }\n}\n\n// Checked on every message, at least once per second\nfor (const [key, c] of Object.entries(cmds)) {\n    const s = global.get('device_' + c.device) || {};\n    if (c.state === 'done' && now - c.doneAt > KEEP) delete cmds[key];\n    if (c.state === 'inflight' && now - c.at >= TIMEOUT) {\n        if (c.command === 'config') {\n            setState(c, 'queued', 'waiting for device');\n            toast(`⏳ no reply from ${c.device}. The thresholds are saved and will be applied when it reconnects.`);\n            continue;\n        }\n        const close = c.command === 'close';\n        setState(c, close ? 'queued' : 'done', close ? 'waiting for device' : 'NO RESPONSE');\n        if (!c.alerted) {\n            c.alerted = true;\n            out[3].push({ payload: { device: c.device, ts: now, type: 'COMMAND_FAILED', origin: 'backend',\n                severity: close ? 'critical' : 'warning', action: close ? 'WAITING_TO_RESEND' : 'NONE',\n                details: `\"${names[c.command]}\" got no reply in ${TIMEOUT / 1000} s. ` + (close\n                    ? 'It will be sent again when the device answers. If water is running, close the main valve by hand.'\n                    : 'It will not be sent again.') } });\n        }\n    } else if (c.state === 'queued' && c.command === 'close' && s.online) {\n        // only when the device showed a sign of life after our last attempt; slow down after 3 attempts\n        const alive = Math.max(s.lastSeen || 0, s.statusChangedAt || 0) > c.at;\n        if (alive && (c.tries < 3 || s.statusChangedAt > c.at || now - c.at > 60000)) {\n            publish(c);\n            out[2].push(params(c, 'awaiting reply'));\n            toast(`📤 ${c.device} is back: sending the waiting \"Close valve\"…`);\n            changed.add(c.device);\n        }\n    }\n}\ncontext.set('cmds', cmds);\n\nfor (const device of changed) {                  // show what is still waiting on the device card\n    const s = global.get('device_' + device) || { device };\n    s.waiting = Object.values(cmds).filter((c) => c.device === device && c.state === 'queued')\n        .map((c) => names[c.command]).join(', ') || null;\n    global.set('device_' + device, s);\n    out[5].push({ topic: 'status', payload: s });\n}\nreturn out.some((o) => o.length) ? out : null;",
+    "outputs": 6,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 660,
+    "wires": [
+      [
+        "8797d46b905be15f"
+      ],
+      [
+        "e79f7e153822a54b"
+      ],
+      [
+        "222cbc60ccaef260"
+      ],
+      [
+        "5a37689b41f7bae8"
+      ],
+      [
+        "14001f727654a5f7"
+      ],
+      [
+        "a0d19d1c2e7bc7c1"
+      ]
+    ]
+  },
+  {
+    "id": "8797d46b905be15f",
+    "type": "mqtt out",
+    "z": "b265a3cc977c22f5",
+    "name": "MQTT downlink (cmd / config)",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ceb8885a255bfb14",
+    "x": 680,
+    "y": 630,
+    "wires": []
+  },
+  {
+    "id": "e79f7e153822a54b",
+    "type": "sqlite",
+    "z": "b265a3cc977c22f5",
+    "mydb": "0352a8acc949c7df",
+    "sqlquery": "prepared",
+    "sql": "INSERT INTO commands (device, ts, direction, command, payload, result) VALUES ($device, $ts, $direction, $command, $payload, $result)",
+    "name": "INSERT command",
+    "x": 680,
+    "y": 660,
+    "wires": [
+      [
+        "b465f01629ccae19"
+      ]
+    ]
+  },
+  {
+    "id": "222cbc60ccaef260",
+    "type": "sqlite",
+    "z": "b265a3cc977c22f5",
+    "mydb": "0352a8acc949c7df",
+    "sqlquery": "prepared",
+    "sql": "UPDATE commands SET result = $result WHERE device = $device AND ts = $ts AND direction = 'sent'",
+    "name": "UPDATE result",
+    "x": 680,
+    "y": 690,
+    "wires": [
+      [
+        "b465f01629ccae19"
+      ]
+    ]
+  },
+  {
+    "id": "14001f727654a5f7",
+    "type": "link out",
+    "z": "b265a3cc977c22f5",
+    "name": "to dashboard: toast",
+    "mode": "link",
+    "links": [
+      "06025fb2b909345e"
+    ],
+    "x": 615,
+    "y": 720
+  },
+  {
+    "id": "b465f01629ccae19",
+    "type": "link out",
+    "z": "b265a3cc977c22f5",
+    "name": "to dashboard: command log",
+    "mode": "link",
+    "links": [
+      "eafc3210e7c610b9"
+    ],
+    "x": 835,
+    "y": 675
+  },
+  {
+    "id": "c9d9c5e830e91d97",
+    "type": "comment",
+    "z": "b265a3cc977c22f5",
+    "name": "④ Database schema, defaults, retention",
+    "info": "",
+    "x": 140,
+    "y": 720,
+    "wires": []
+  },
+  {
+    "id": "0f1e0a6bb5756ffc",
+    "type": "inject",
+    "z": "b265a3cc977c22f5",
+    "name": "on deploy / start",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "0.5",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 770,
+    "wires": [
+      [
+        "faf51e2951ec43b4"
+      ]
+    ]
+  },
+  {
+    "id": "faf51e2951ec43b4",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "schema + defaults",
+    "func": "// Create tables once (idempotent) and set backend defaults\nif (!global.get('backendCfg')) global.set('backendCfg', { dailyQuotaL: 500, nightStart: 1, nightEnd: 5 });\nglobal.set('device_backend', undefined);   // clean up a snapshot created by an older version\nconst stmts = [\n    `CREATE TABLE IF NOT EXISTS telemetry (\n        id INTEGER PRIMARY KEY AUTOINCREMENT, device TEXT NOT NULL, ts INTEGER NOT NULL, received INTEGER,\n        seq INTEGER, flow REAL, total REAL, delta_l REAL, event_l REAL, state TEXT, valve TEXT, rssi INTEGER,\n        buffered INTEGER DEFAULT 0, boot INTEGER)`,\n    `CREATE INDEX IF NOT EXISTS idx_telemetry_ts ON telemetry (ts)`,\n    `CREATE TABLE IF NOT EXISTS alerts (\n        id INTEGER PRIMARY KEY AUTOINCREMENT, device TEXT, ts INTEGER NOT NULL, received INTEGER, type TEXT,\n        origin TEXT, severity TEXT, flow REAL, duration_s INTEGER, event_l REAL, action TEXT, source TEXT,\n        details TEXT)`,\n    `CREATE INDEX IF NOT EXISTS idx_alerts_ts ON alerts (ts)`,\n    `CREATE TABLE IF NOT EXISTS commands (\n        id INTEGER PRIMARY KEY AUTOINCREMENT, device TEXT, ts INTEGER NOT NULL, direction TEXT, command TEXT,\n        payload TEXT, result TEXT)`,\n];\nreturn [stmts.map((s) => ({ topic: s, payload: [] }))];",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 360,
+    "y": 770,
+    "wires": [
+      [
+        "4a04b617b0d7fdec"
+      ]
+    ]
+  },
+  {
+    "id": "4a04b617b0d7fdec",
+    "type": "sqlite",
+    "z": "b265a3cc977c22f5",
+    "mydb": "0352a8acc949c7df",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "SQL schema",
+    "x": 560,
+    "y": 770,
+    "wires": [
+      [
+        "e6cc4ecfebc85e7f"
+      ]
+    ]
+  },
+  {
+    "id": "e6cc4ecfebc85e7f",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "schema ready",
+    "func": "const n = (context.get('n') || 0) + 1;\ncontext.set('n', n);\nnode.status({ fill: 'green', shape: 'dot', text: `schema ok (${n} statements)` });\nif (n === 5) return { payload: 'schema-ready' };\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 760,
+    "y": 770,
+    "wires": [
+      [
+        "8d805d0d8acbd08a"
+      ]
+    ]
+  },
+  {
+    "id": "8d805d0d8acbd08a",
+    "type": "link out",
+    "z": "b265a3cc977c22f5",
+    "name": "to dashboard: reload chart",
+    "mode": "link",
+    "links": [
+      "2bfde4ad8aafafb2"
+    ],
+    "x": 935,
+    "y": 770
+  },
+  {
+    "id": "ad8f05dd6f9fe77b",
+    "type": "inject",
+    "z": "b265a3cc977c22f5",
+    "name": "every 6 h",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "21600",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "30",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 830,
+    "wires": [
+      [
+        "4f6bab4b8444def3"
+      ]
+    ]
+  },
+  {
+    "id": "4f6bab4b8444def3",
+    "type": "sqlite",
+    "z": "b265a3cc977c22f5",
+    "mydb": "0352a8acc949c7df",
+    "sqlquery": "fixed",
+    "sql": "DELETE FROM telemetry WHERE ts < (CAST(strftime('%s','now') AS INTEGER) - 90*86400) * 1000",
+    "name": "DELETE data older than 90 days",
+    "x": 400,
+    "y": 830,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "eef66cf02ecad83b",
+    "type": "comment",
+    "z": "b265a3cc977c22f5",
+    "name": "⑤ HTTP API: CSV export + JSON status",
+    "info": "",
+    "x": 160,
+    "y": 900,
+    "wires": []
+  },
+  {
+    "id": "f08b94ff88c27ef2",
+    "type": "http in",
+    "z": "b265a3cc977c22f5",
+    "name": "GET /swm/export/:table",
+    "url": "/swm/export/:table",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 170,
+    "y": 950,
+    "wires": [
+      [
+        "9c61261ce2ed17ad"
+      ]
+    ]
+  },
+  {
+    "id": "9c61261ce2ed17ad",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "build export query",
+    "func": "// Only whitelisted tables; optional ?days=N (default 7)\nconst table = String(msg.req.params.table || '').replace(/\\.csv$/, '');\nconst allowed = { telemetry: 'telemetry', alerts: 'alerts', commands: 'commands' };\nif (!allowed[table]) {\n    msg.statusCode = 404;\n    msg.payload = 'unknown table';\n    return [null, msg];\n}\nconst days = Math.min(Math.max(parseInt(msg.req.query.days || '7', 10) || 7, 1), 365);\nconst since = Date.now() - days * 86400e3;\nmsg.table = table;\nmsg.topic = `SELECT datetime(ts/1000, 'unixepoch', 'localtime') AS time_local, * FROM ${allowed[table]}\n             WHERE ts >= ${since} ORDER BY ts`;\nmsg.payload = [];\nreturn [msg, null];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 950,
+    "wires": [
+      [
+        "7c5078e99ff097a5"
+      ],
+      [
+        "1ee3d44cc24b641d"
+      ]
+    ]
+  },
+  {
+    "id": "7c5078e99ff097a5",
+    "type": "sqlite",
+    "z": "b265a3cc977c22f5",
+    "mydb": "0352a8acc949c7df",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "SQL export",
+    "x": 610,
+    "y": 940,
+    "wires": [
+      [
+        "8dd8886e65511d5e"
+      ]
+    ]
+  },
+  {
+    "id": "8dd8886e65511d5e",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "rows → CSV",
+    "func": "const rows = msg.payload || [];\nconst cols = rows.length ? Object.keys(rows[0]) : ['no data'];\nconst esc = (v) => v === null || v === undefined ? '' : /[\",\\n]/.test(String(v)) ? '\"' + String(v).replace(/\"/g, '\"\"') + '\"' : String(v);\nmsg.payload = [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\\n') + '\\n';\nmsg.headers = { 'Content-Type': 'text/csv; charset=utf-8',\n                'Content-Disposition': `attachment; filename=\"swm_${msg.table}_${new Date().toISOString().slice(0, 10)}.csv\"` };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 790,
+    "y": 940,
+    "wires": [
+      [
+        "1ee3d44cc24b641d"
+      ]
+    ]
+  },
+  {
+    "id": "1ee3d44cc24b641d",
+    "type": "http response",
+    "z": "b265a3cc977c22f5",
+    "name": "HTTP response",
+    "statusCode": "",
+    "headers": {},
+    "x": 980,
+    "y": 980,
+    "wires": []
+  },
+  {
+    "id": "40ca493b3dc26ec7",
+    "type": "http in",
+    "z": "b265a3cc977c22f5",
+    "name": "GET /swm/api/status",
+    "url": "/swm/api/status",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 160,
+    "y": 1010,
+    "wires": [
+      [
+        "44a88735e779359a"
+      ]
+    ]
+  },
+  {
+    "id": "44a88735e779359a",
+    "type": "function",
+    "z": "b265a3cc977c22f5",
+    "name": "latest snapshot (JSON)",
+    "func": "const devices = global.keys().filter((k) => k.startsWith('device_')).map((k) => global.get(k));\nmsg.payload = { generated: new Date().toISOString(), backendCfg: global.get('backendCfg'),\n                deviceConfig: global.get('deviceConfig') || null, devices };\nmsg.headers = { 'Content-Type': 'application/json' };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 1010,
+    "wires": [
+      [
+        "1ee3d44cc24b641d"
+      ]
+    ]
+  },
+  {
+    "id": "d2be13eee0e634f4",
+    "type": "comment",
+    "z": "bd022e0498a207f0",
+    "name": "① Live page",
+    "info": "",
+    "x": 160,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "27c4a7e80b5c0d6d",
+    "type": "link in",
+    "z": "bd022e0498a207f0",
+    "name": "live data",
+    "links": [
+      "a0d19d1c2e7bc7c1"
+    ],
+    "x": 110,
+    "y": 100,
+    "wires": [
+      [
+        "a34e9634cfd251db"
+      ]
+    ]
+  },
+  {
+    "id": "a34e9634cfd251db",
+    "type": "function",
+    "z": "bd022e0498a207f0",
+    "name": "Live fan-out",
+    "func": "// Fan the device snapshot out to the Live page widgets\nconst s = msg.payload;\nif (s.device !== 'dev01') return null;   // this dashboard shows one device (others, e.g. test devices, are still stored)\nconst out = [null, null, null, null];\nif (msg.topic === 'telemetry') {\n    out[0] = { payload: s.flow };                                   // gauge\n    out[1] = { payload: { t: s.ts, flow: s.flow } };                // live chart point\n}\nout[2] = { payload: s };                                            // device card\nout[3] = { payload: s };                                            // consumption card\nreturn out;",
+    "outputs": 4,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 320,
+    "y": 100,
+    "wires": [
+      [
+        "d69579098be7656b"
+      ],
+      [
+        "3ead2c0adfb2c302"
+      ],
+      [
+        "e85f08479d2c14f4"
+      ],
+      [
+        "e0eea7c12cc61bae"
+      ]
+    ]
+  },
+  {
+    "id": "d69579098be7656b",
+    "type": "ui-gauge",
+    "z": "bd022e0498a207f0",
+    "group": "f86ebc58437f05f9",
+    "name": "Flow gauge",
+    "order": 1,
+    "width": "4",
+    "height": "4",
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Flow rate",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "L/min",
+    "icon": "water",
+    "prefix": "",
+    "suffix": "",
+    "value": "payload",
+    "valueType": "msg",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#3fb950"
+      },
+      {
+        "from": "15",
+        "color": "#d29922"
+      },
+      {
+        "from": "20",
+        "color": "#f85149"
+      }
+    ],
+    "min": 0,
+    "max": 30,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 560,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "3ead2c0adfb2c302",
+    "type": "ui-chart",
+    "z": "bd022e0498a207f0",
+    "group": "333cc6ffcb1344ad",
+    "name": "Live flow chart",
+    "label": "Flow (L/min)",
+    "order": 1,
+    "chartType": "line",
+    "category": "Flow (L/min)",
+    "categoryType": "str",
+    "xAxisLabel": "",
+    "xAxisProperty": "t",
+    "xAxisPropertyType": "property",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "L/min",
+    "yAxisProperty": "flow",
+    "yAxisPropertyType": "property",
+    "ymin": "0",
+    "ymax": "",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "false",
+    "pointRadius": 4,
+    "showLegend": false,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0b7fab",
+      "#f85149",
+      "#3fb950",
+      "#d29922",
+      "#a371f7",
+      "#79c0ff",
+      "#ff7b72",
+      "#56d364",
+      "#e3b341"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": "12",
+    "height": "6",
+    "className": "",
+    "interpolation": "linear",
+    "x": 570,
+    "y": 100,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "e85f08479d2c14f4",
+    "type": "ui-template",
+    "z": "bd022e0498a207f0",
+    "group": "a1bb82d61d7b02f8",
+    "page": "",
+    "ui": "",
+    "name": "Device card",
+    "order": 1,
+    "width": "4",
+    "height": "4",
+    "head": "",
+    "format": "<template>\n  <div class=\"swm\">\n    <div class=\"banner\" :class=\"bannerClass\">{{ bannerText }}</div>\n    <div class=\"row\"><span>Device</span><b>{{ s.device || '—' }}</b></div>\n    <div class=\"row\"><span>Connection</span>\n      <b :class=\"s.online ? (s.stale ? 'warn' : 'ok') : 'bad'\">{{ s.online ? (s.stale ? 'NO DATA' : 'ONLINE') : 'OFFLINE' }}</b></div>\n    <div class=\"row\"><span>Valve</span><b :class=\"!s.online ? 'warn' : fault || s.valve === 'closed' ? 'bad' : 'ok'\">{{ valveText }}</b></div>\n    <div v-if=\"s.waiting\" class=\"row\"><span>Waiting for device</span><b class=\"warn\">{{ s.waiting }}</b></div>\n    <div class=\"row\"><span>Wi-Fi RSSI</span><b>{{ s.rssi != null ? s.rssi + ' dBm' : '—' }}</b></div>\n    <div class=\"row\"><span>Last data</span><b>{{ lastSeen }}</b></div>\n  </div>\n</template>\n<script>\nexport default {\n  computed: {\n    s () { return (this.msg && this.msg.payload) || {} },\n    fault () { return ['retrying', 'stuck'].includes(this.s.valve_fault) ? this.s.valve_fault : null },\n    valveText () { return this.fault ? (this.fault === 'stuck' ? 'STUCK' : 'NOT CLOSING') : (this.s.valve || '—').toUpperCase() + (this.s.valve && !this.s.online ? ' (last known)' : '') },\n    bannerClass () { return !this.s.online ? 'b-off' : this.fault ? 'b-alarm' : this.s.state === 'ALARM' ? 'b-alarm' : this.s.state === 'IN_USE' ? 'b-use' : 'b-idle' },\n    bannerText () {\n      if (!this.s.online) return 'DEVICE OFFLINE'\n      if (this.fault === 'stuck') return '🚨 VALVE STUCK, WATER STILL FLOWING: CLOSE THE MAIN VALVE BY HAND'\n      if (this.fault) return '🚨 VALVE NOT CLOSING: TRYING TO FREE IT'\n      return { ALARM: '🚨 LEAK ALARM: VALVE CLOSED', IN_USE: '💧 WATER IN USE', IDLE: '✅ NO FLOW' }[this.s.state] || '…'\n    },\n    lastSeen () { return this.s.lastSeen ? new Date(this.s.lastSeen).toLocaleTimeString() : '—' }\n  }\n}\n</script>\n<style scoped>\n.swm { width: 100%; }\n.banner { padding: 10px; border-radius: 6px; text-align: center; font-weight: 700; margin-bottom: 8px; color: #fff; }\n.b-idle { background: #2da44e; } .b-use { background: #0b7fab; } .b-alarm { background: #cf222e; animation: blink 1s infinite; } .b-off { background: #6e7781; }\n@keyframes blink { 50% { opacity: .55; } }\n.row { display: flex; justify-content: space-between; padding: 4px 2px; border-bottom: 1px solid #eef2f5; }\n.ok { color: #1a7f37; } .bad { color: #cf222e; } .warn { color: #9a6700; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 560,
+    "y": 140,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "e0eea7c12cc61bae",
+    "type": "ui-template",
+    "z": "bd022e0498a207f0",
+    "group": "d34757d1337dfcda",
+    "page": "",
+    "ui": "",
+    "name": "Consumption card",
+    "order": 1,
+    "width": "4",
+    "height": "4",
+    "head": "",
+    "format": "<template>\n  <div class=\"swm\">\n    <div class=\"big\">{{ fmt(s.todayL) }} <small>L today</small></div>\n    <div class=\"row\"><span>Meter total</span><b>{{ fmt(s.total) }} L</b></div>\n    <div class=\"row\"><span>Current usage event</span><b>{{ fmt(s.event_l) }} L</b></div>\n    <div class=\"row\"><span>Peak flow today</span><b>{{ fmt(s.todayPeak) }} L/min</b></div>\n  </div>\n</template>\n<script>\nexport default {\n  computed: { s () { return (this.msg && this.msg.payload) || {} } },\n  methods: { fmt (v) { return v == null ? '—' : Number(v).toFixed(1) } }\n}\n</script>\n<style scoped>\n.swm { width: 100%; }\n.big { font-size: 2.2em; font-weight: 700; color: #0b7fab; text-align: center; margin: 6px 0 10px; }\n.big small { font-size: .4em; color: #57606a; }\n.row { display: flex; justify-content: space-between; padding: 4px 2px; border-bottom: 1px solid #eef2f5; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 570,
+    "y": 180,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "2bfde4ad8aafafb2",
+    "type": "link in",
+    "z": "bd022e0498a207f0",
+    "name": "reload live chart",
+    "links": [
+      "1446bd28e598e69f",
+      "8d805d0d8acbd08a"
+    ],
+    "x": 110,
+    "y": 240,
+    "wires": [
+      [
+        "4a85d14d8fb47f12"
+      ]
+    ]
+  },
+  {
+    "id": "4a85d14d8fb47f12",
+    "type": "function",
+    "z": "bd022e0498a207f0",
+    "name": "query last 10 min",
+    "func": "msg.kind = 'live';\nmsg.topic = `SELECT ts AS t, flow FROM telemetry WHERE device = 'dev01' AND ts >= ${Date.now() - 10 * 60e3} ORDER BY ts`;\nmsg.payload = [];\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 320,
+    "y": 240,
+    "wires": [
+      [
+        "9e3e04c0c6b27882"
+      ]
+    ]
+  },
+  {
+    "id": "9e3e04c0c6b27882",
+    "type": "sqlite",
+    "z": "bd022e0498a207f0",
+    "mydb": "0352a8acc949c7df",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "SQL (dashboard queries)",
+    "x": 560,
+    "y": 320,
+    "wires": [
+      [
+        "fbf2dda3cb07deb5"
+      ]
+    ]
+  },
+  {
+    "id": "fbf2dda3cb07deb5",
+    "type": "function",
+    "z": "bd022e0498a207f0",
+    "name": "query result router",
+    "func": "// Route query results back to the widget that asked (msg.kind is kept through the sqlite node)\nconst rows = msg.payload || [];\nswitch (msg.kind) {\n    case 'live':    return [[{ payload: [] }, { payload: rows }], null, null, null, null, null, null];\n    case 'history': return [null, [{ payload: [] }, { payload: rows }], null, null, null, null, null];\n    case 'daily':   return [null, null, { payload: rows }, null, null, null, null];\n    case 'summary': return [null, null, null, { payload: rows[0] || {}, range: msg.rangeLabel }, null, null, null];\n    case 'alerts':  return [null, null, null, null, { payload: rows }, null, null];\n    case 'cmdlog':  return [null, null, null, null, null, { payload: rows }, null];\n    default:        return [null, null, null, null, null, null, msg];\n}",
+    "outputs": 7,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 780,
+    "y": 320,
+    "wires": [
+      [
+        "3ead2c0adfb2c302"
+      ],
+      [
+        "aa32815c7562bed7"
+      ],
+      [
+        "5cc0edcee664d4f9"
+      ],
+      [
+        "0f85eef4f7b6cdb6"
+      ],
+      [
+        "37efe0e13a9f2693"
+      ],
+      [
+        "074db9ea1acb3bd6"
+      ],
+      [
+        "5f035ac7f4256055"
+      ]
+    ]
+  },
+  {
+    "id": "5f035ac7f4256055",
+    "type": "debug",
+    "z": "bd022e0498a207f0",
+    "name": "unrouted query result",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1000,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "1cfecfbff91f9326",
+    "type": "comment",
+    "z": "bd022e0498a207f0",
+    "name": "② History / Alerts / Control data",
+    "info": "",
+    "x": 170,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "640dfb1d17f5660b",
+    "type": "ui-event",
+    "z": "bd022e0498a207f0",
+    "ui": "5b598447a60b825b",
+    "name": "page views",
+    "x": 110,
+    "y": 360,
+    "wires": [
+      [
+        "15f991e238977cdc"
+      ]
+    ]
+  },
+  {
+    "id": "15f991e238977cdc",
+    "type": "function",
+    "z": "bd022e0498a207f0",
+    "name": "page → refresh",
+    "func": "if (msg.topic !== '$pageview') return null;\nconst page = (msg.payload && msg.payload.page) || {};\nconst name = page.name || '';\nreturn [name === 'History' ? { payload: 'refresh' } : null,\n        name === 'Alerts' ? { payload: 'refresh' } : null,\n        name === 'Control' ? { payload: 'refresh' } : null];",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 320,
+    "y": 360,
+    "wires": [
+      [
+        "100e3b822a9c1a94"
+      ],
+      [
+        "4d2b8dc40e254ea9"
+      ],
+      [
+        "b29b37fec86019ed"
+      ]
+    ]
+  },
+  {
+    "id": "9c2dee1a5e7884a6",
+    "type": "ui-dropdown",
+    "z": "bd022e0498a207f0",
+    "group": "87a353da625cd593",
+    "name": "History range",
+    "label": "Time range",
+    "tooltip": "",
+    "order": 1,
+    "width": "3",
+    "height": "1",
+    "passthru": false,
+    "multiple": false,
+    "chips": false,
+    "clearable": false,
+    "options": [
+      {
+        "label": "Last hour",
+        "value": "1h",
+        "type": "str"
+      },
+      {
+        "label": "Last 6 hours",
+        "value": "6h",
+        "type": "str"
+      },
+      {
+        "label": "Last 24 hours",
+        "value": "24h",
+        "type": "str"
+      },
+      {
+        "label": "Last 7 days",
+        "value": "7d",
+        "type": "str"
+      }
+    ],
+    "payload": "",
+    "topic": "range",
+    "topicType": "str",
+    "className": "",
+    "typeIsComboBox": true,
+    "msgTrigger": "onChange",
+    "x": 110,
+    "y": 420,
+    "wires": [
+      [
+        "100e3b822a9c1a94"
+      ]
+    ]
+  },
+  {
+    "id": "100e3b822a9c1a94",
+    "type": "function",
+    "z": "bd022e0498a207f0",
+    "name": "history queries",
+    "func": "// Build the 3 History queries for the selected range (down-sampled to ~300 points)\nconst ranges = { '1h': 3600, '6h': 6 * 3600, '24h': 86400, '7d': 7 * 86400 };\nif (msg.topic === 'range' && ranges[msg.payload]) flow.set('range', msg.payload);\nconst key = flow.get('range') || '1h';\nconst sec = ranges[key];\nconst since = Date.now() - sec * 1000;\nconst bucket = Math.max(1, Math.floor(sec / 300)) * 1000;    // ms per point\nconst labels = { '1h': 'last hour', '6h': 'last 6 hours', '24h': 'last 24 hours', '7d': 'last 7 days' };\nreturn [[\n    { kind: 'history', payload: [], topic: `SELECT (ts / ${bucket}) * ${bucket} AS t, ROUND(AVG(flow), 2) AS flow\n        FROM telemetry WHERE device = 'dev01' AND ts >= ${since} GROUP BY ts / ${bucket} ORDER BY t` },\n    { kind: 'summary', rangeLabel: labels[key], payload: [], topic: `SELECT ROUND(SUM(delta_l), 1) AS litres,\n        ROUND(MAX(flow), 1) AS peak, ROUND(AVG(flow), 2) AS avg, COUNT(*) AS samples,\n        (SELECT COUNT(*) FROM alerts WHERE device = 'dev01' AND ts >= ${since} AND type IN ('BURST', 'CONTINUOUS_FLOW', 'EXCESS_VOLUME')) AS leaks\n        FROM telemetry WHERE device = 'dev01' AND ts >= ${since}` },\n    { kind: 'daily', payload: [], topic: `SELECT date(ts / 1000, 'unixepoch', 'localtime') AS day,\n        ROUND(SUM(delta_l), 1) AS litres FROM telemetry WHERE device = 'dev01' AND ts >= ${Date.now() - 14 * 86400e3}\n        GROUP BY day ORDER BY day` },\n]];",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 320,
+    "y": 420,
+    "wires": [
+      [
+        "9e3e04c0c6b27882"
+      ]
+    ]
+  },
+  {
+    "id": "0f85eef4f7b6cdb6",
+    "type": "ui-template",
+    "z": "bd022e0498a207f0",
+    "group": "87a353da625cd593",
+    "page": "",
+    "ui": "",
+    "name": "History summary",
+    "order": 2,
+    "width": "9",
+    "height": "2",
+    "head": "",
+    "format": "<template>\n  <div class=\"sum\">\n    <div v-for=\"k in items\" :key=\"k.label\" class=\"tile\"><div class=\"v\">{{ k.value }}</div><div class=\"l\">{{ k.label }}</div></div>\n  </div>\n</template>\n<script>\nexport default {\n  computed: {\n    items () {\n      const p = (this.msg && this.msg.payload) || {}\n      const r = (this.msg && this.msg.range) || ''\n      const f = (v, u) => v == null ? '—' : v + ' ' + u\n      return [\n        { label: 'consumed (' + r + ')', value: f(p.litres, 'L') },\n        { label: 'average flow', value: f(p.avg, 'L/min') },\n        { label: 'peak flow', value: f(p.peak, 'L/min') },\n        { label: 'leak alarms', value: p.leaks ?? '—' },\n        { label: 'logged samples', value: p.samples ?? '—' }\n      ]\n    }\n  }\n}\n</script>\n<style scoped>\n.sum { display: flex; gap: 10px; flex-wrap: wrap; width: 100%; }\n.tile { flex: 1 1 120px; background: #eef5f9; border-radius: 8px; padding: 8px; text-align: center; }\n.v { font-size: 1.4em; font-weight: 700; color: #0b4f6c; } .l { font-size: .8em; color: #57606a; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 1010,
+    "y": 260,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "aa32815c7562bed7",
+    "type": "ui-chart",
+    "z": "bd022e0498a207f0",
+    "group": "1c80dfe9bbdfe91a",
+    "name": "History chart",
+    "label": "Flow (L/min)",
+    "order": 1,
+    "chartType": "line",
+    "category": "Average flow (L/min)",
+    "categoryType": "str",
+    "xAxisLabel": "",
+    "xAxisProperty": "t",
+    "xAxisPropertyType": "property",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "L/min",
+    "yAxisProperty": "flow",
+    "yAxisPropertyType": "property",
+    "ymin": "0",
+    "ymax": "",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "false",
+    "pointRadius": 4,
+    "showLegend": false,
+    "removeOlder": "7",
+    "removeOlderUnit": "86400",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0b7fab"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": "12",
+    "height": "6",
+    "className": "",
+    "interpolation": "linear",
+    "x": 1000,
+    "y": 300,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "5cc0edcee664d4f9",
+    "type": "ui-chart",
+    "z": "bd022e0498a207f0",
+    "group": "3bed4f54a0923369",
+    "name": "Daily bars",
+    "label": "Litres per day",
+    "order": 1,
+    "chartType": "bar",
+    "category": "Litres",
+    "categoryType": "str",
+    "xAxisLabel": "",
+    "xAxisProperty": "day",
+    "xAxisPropertyType": "property",
+    "xAxisType": "category",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "L",
+    "yAxisProperty": "litres",
+    "yAxisPropertyType": "property",
+    "ymin": "0",
+    "ymax": "",
+    "bins": 10,
+    "action": "replace",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": false,
+    "removeOlder": 1,
+    "removeOlderUnit": "3600",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0b7fab"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": "12",
+    "height": "5",
+    "className": "",
+    "interpolation": "linear",
+    "x": 990,
+    "y": 340,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "6acce1470f321017",
+    "type": "link in",
+    "z": "bd022e0498a207f0",
+    "name": "alerts",
+    "links": [
+      "0e1ec9dc837ac6f9"
+    ],
+    "x": 110,
+    "y": 500,
+    "wires": [
+      [
+        "f7ce5e18179a173e"
+      ]
+    ]
+  },
+  {
+    "id": "f7ce5e18179a173e",
+    "type": "function",
+    "z": "bd022e0498a207f0",
+    "name": "alert → toast + table",
+    "func": "const a = msg.payload;\nconst icon = { critical: '🚨', warning: '⚠️' }[a.severity] || 'ℹ️';\nconst text = `${icon} ${a.type} on ${a.device}` + (a.action && a.action !== 'NONE' ? ` → ${a.action}` : '') +\n             (a.details ? ` (${a.details})` : '');\nreturn [{ payload: text }, { payload: 'refresh' }];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 320,
+    "y": 500,
+    "wires": [
+      [
+        "01dd0f18b6538194"
+      ],
+      [
+        "4d2b8dc40e254ea9"
+      ]
+    ]
+  },
+  {
+    "id": "01dd0f18b6538194",
+    "type": "ui-notification",
+    "z": "bd022e0498a207f0",
+    "ui": "5b598447a60b825b",
+    "position": "top right",
+    "colorDefault": true,
+    "color": null,
+    "displayTime": "6",
+    "showCountdown": true,
+    "outputs": 0,
+    "allowDismiss": true,
+    "dismissText": "Close",
+    "allowConfirm": false,
+    "confirmText": "Confirm",
+    "showInput": false,
+    "inputType": "text",
+    "inputLabel": "",
+    "raw": false,
+    "className": "",
+    "name": "Toast",
+    "x": 550,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "4d2b8dc40e254ea9",
+    "type": "function",
+    "z": "bd022e0498a207f0",
+    "name": "alerts query",
+    "func": "return { kind: 'alerts', payload: [], topic: `SELECT datetime(ts / 1000, 'unixepoch', 'localtime') AS time, device,\n    severity, type, origin, action, flow, duration_s, event_l, COALESCE(source, '') AS source,\n    COALESCE(details, '') AS details FROM alerts WHERE device = 'dev01' ORDER BY ts DESC LIMIT 200` };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 560,
+    "y": 460,
+    "wires": [
+      [
+        "9e3e04c0c6b27882"
+      ]
+    ]
+  },
+  {
+    "id": "37efe0e13a9f2693",
+    "type": "ui-table",
+    "z": "bd022e0498a207f0",
+    "group": "5aa72681610756c0",
+    "name": "Alerts table",
+    "label": "",
+    "order": 1,
+    "width": "12",
+    "height": "0",
+    "maxrows": 12,
+    "passthru": false,
+    "autocols": true,
+    "showSearch": true,
+    "deselect": true,
+    "selectionType": "none",
+    "columns": [],
+    "mobileBreakpoint": "sm",
+    "mobileBreakpointType": "defaults",
+    "action": "replace",
+    "uniqueKey": "",
+    "className": "",
+    "x": 1000,
+    "y": 420,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "37f8f6ca6d8b4f11",
+    "type": "ui-template",
+    "z": "bd022e0498a207f0",
+    "group": "bebdcacc0d4be0fd",
+    "page": "",
+    "ui": "",
+    "name": "Export links",
+    "order": 1,
+    "width": "12",
+    "height": "2",
+    "head": "",
+    "format": "<template>\n  <div class=\"exp\">\n    <p>Download the logged data (last 7 days; add <code>?days=30</code> to the link for more):</p>\n    <a class=\"btn\" href=\"/swm/export/telemetry.csv\" target=\"_blank\">⬇ Telemetry CSV</a>\n    <a class=\"btn\" href=\"/swm/export/alerts.csv\" target=\"_blank\">⬇ Alerts CSV</a>\n    <a class=\"btn\" href=\"/swm/export/commands.csv\" target=\"_blank\">⬇ Command log CSV</a>\n    <a class=\"btn alt\" href=\"/swm/api/status\" target=\"_blank\">{ } Live status JSON</a>\n  </div>\n</template>\n<style scoped>\n.exp { width: 100%; } .exp p { margin: 0 0 8px; color: #57606a; }\n.btn { display: inline-block; margin: 4px 8px 4px 0; padding: 8px 14px; border-radius: 6px; background: #0b7fab;\n       color: #fff !important; text-decoration: none; font-weight: 600; }\n.alt { background: #57606a; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 1000,
+    "y": 460,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "1fc8952c960c0ee9",
+    "type": "comment",
+    "z": "bd022e0498a207f0",
+    "name": "③ Control page: commands + thresholds (downlink)",
+    "info": "",
+    "x": 150,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "9f01f7629a984992",
+    "type": "ui-button",
+    "z": "bd022e0498a207f0",
+    "group": "632ebf1127e59bd5",
+    "name": "Close valve",
+    "label": "Close valve",
+    "order": 1,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "water-off",
+    "iconPosition": "left",
+    "payload": "{\"valve\":\"close\"}",
+    "payloadType": "json",
+    "topic": "close",
+    "topicType": "str",
+    "buttonColor": "#cf222e",
+    "textColor": "#ffffff",
+    "iconColor": "#ffffff",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 130,
+    "y": 640,
+    "wires": [
+      [
+        "0b9d8627b54e6b28"
+      ]
+    ]
+  },
+  {
+    "id": "b032a8f9d3e91e3b",
+    "type": "ui-button",
+    "z": "bd022e0498a207f0",
+    "group": "632ebf1127e59bd5",
+    "name": "Open valve",
+    "label": "Open valve",
+    "order": 2,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "water",
+    "iconPosition": "left",
+    "payload": "{\"valve\":\"open\"}",
+    "payloadType": "json",
+    "topic": "open",
+    "topicType": "str",
+    "buttonColor": "#2da44e",
+    "textColor": "#ffffff",
+    "iconColor": "#ffffff",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 130,
+    "y": 680,
+    "wires": [
+      [
+        "0b9d8627b54e6b28"
+      ]
+    ]
+  },
+  {
+    "id": "9bc617dbdbcbc93c",
+    "type": "ui-button",
+    "z": "bd022e0498a207f0",
+    "group": "632ebf1127e59bd5",
+    "name": "Reset alarm",
+    "label": "Reset alarm",
+    "order": 3,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "restore",
+    "iconPosition": "left",
+    "payload": "{\"reset\":true}",
+    "payloadType": "json",
+    "topic": "reset",
+    "topicType": "str",
+    "buttonColor": "#0b7fab",
+    "textColor": "#ffffff",
+    "iconColor": "#ffffff",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 130,
+    "y": 720,
+    "wires": [
+      [
+        "0b9d8627b54e6b28"
+      ]
+    ]
+  },
+  {
+    "id": "b452ecdc7e3a95d9",
+    "type": "ui-button",
+    "z": "bd022e0498a207f0",
+    "group": "632ebf1127e59bd5",
+    "name": "Mute buzzer",
+    "label": "Mute buzzer",
+    "order": 4,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "volume-off",
+    "iconPosition": "left",
+    "payload": "{\"mute\":true}",
+    "payloadType": "json",
+    "topic": "mute",
+    "topicType": "str",
+    "buttonColor": "#6e7781",
+    "textColor": "#ffffff",
+    "iconColor": "#ffffff",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 130,
+    "y": 760,
+    "wires": [
+      [
+        "0b9d8627b54e6b28"
+      ]
+    ]
+  },
+  {
+    "id": "ca63165ced941ccd",
+    "type": "ui-button",
+    "z": "bd022e0498a207f0",
+    "group": "632ebf1127e59bd5",
+    "name": "Ping device",
+    "label": "Ping device",
+    "order": 5,
+    "width": "2",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "access-point",
+    "iconPosition": "left",
+    "payload": "{\"ping\":true}",
+    "payloadType": "json",
+    "topic": "ping",
+    "topicType": "str",
+    "buttonColor": "#6e7781",
+    "textColor": "#ffffff",
+    "iconColor": "#ffffff",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 130,
+    "y": 800,
+    "wires": [
+      [
+        "0b9d8627b54e6b28"
+      ]
+    ]
+  },
+  {
+    "id": "0b9d8627b54e6b28",
+    "type": "function",
+    "z": "bd022e0498a207f0",
+    "name": "button → command",
+    "func": "// Dashboard button -> command tracker (backend tab), which sends it and follows the answer\nreturn { topic: 'send', device: 'dev01', command: msg.topic, payload: msg.payload };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 360,
+    "y": 700,
+    "wires": [
+      [
+        "dc72ba863b379eca"
+      ]
+    ]
+  },
+  {
+    "id": "dc72ba863b379eca",
+    "type": "link out",
+    "z": "bd022e0498a207f0",
+    "name": "to backend: command",
+    "mode": "link",
+    "links": [
+      "ab4159ff24cc5087"
+    ],
+    "x": 555,
+    "y": 700
+  },
+  {
+    "id": "06025fb2b909345e",
+    "type": "link in",
+    "z": "bd022e0498a207f0",
+    "name": "toast",
+    "links": [
+      "14001f727654a5f7"
+    ],
+    "x": 110,
+    "y": 860,
+    "wires": [
+      [
+        "01dd0f18b6538194"
+      ]
+    ]
+  },
+  {
+    "id": "eafc3210e7c610b9",
+    "type": "link in",
+    "z": "bd022e0498a207f0",
+    "name": "command log changed",
+    "links": [
+      "b465f01629ccae19"
+    ],
+    "x": 655,
+    "y": 800,
+    "wires": [
+      [
+        "b29b37fec86019ed"
+      ]
+    ]
+  },
+  {
+    "id": "b29b37fec86019ed",
+    "type": "function",
+    "z": "bd022e0498a207f0",
+    "name": "command log query",
+    "func": "return { kind: 'cmdlog', payload: [], topic: `SELECT datetime(ts / 1000, 'unixepoch', 'localtime') AS time, device,\n    direction, command, CASE WHEN direction = 'sent' AND result = 'pending' THEN 'not tracked (old version)'\n    ELSE result END AS result, payload FROM commands WHERE device = 'dev01' ORDER BY ts DESC LIMIT 100` };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 800,
+    "y": 760,
+    "wires": [
+      [
+        "9e3e04c0c6b27882"
+      ]
+    ]
+  },
+  {
+    "id": "074db9ea1acb3bd6",
+    "type": "ui-table",
+    "z": "bd022e0498a207f0",
+    "group": "66539e79a88db57b",
+    "name": "Command log table",
+    "label": "",
+    "order": 1,
+    "width": "12",
+    "height": "0",
+    "maxrows": 10,
+    "passthru": false,
+    "autocols": true,
+    "showSearch": true,
+    "deselect": true,
+    "selectionType": "none",
+    "columns": [],
+    "mobileBreakpoint": "sm",
+    "mobileBreakpointType": "defaults",
+    "action": "replace",
+    "uniqueKey": "",
+    "className": "",
+    "x": 1010,
+    "y": 500,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "58b734d258159ffd",
+    "type": "ui-number-input",
+    "z": "bd022e0498a207f0",
+    "group": "903394e16da4ce55",
+    "name": "Burst threshold (L/min)",
+    "label": "Burst threshold (L/min)",
+    "order": 1,
+    "width": "4",
+    "height": "1",
+    "topic": "maxFlow",
+    "topicType": "str",
+    "min": 1,
+    "max": 60,
+    "step": 0.5,
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnDelay": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "className": "",
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "spinner": "default",
+    "x": 1000,
+    "y": 600,
+    "wires": [
+      [
+        "bcf30dcb73e4d924"
+      ]
+    ]
+  },
+  {
+    "id": "8cc7eebd22f98c17",
+    "type": "ui-number-input",
+    "z": "bd022e0498a207f0",
+    "group": "903394e16da4ce55",
+    "name": "Burst duration (s)",
+    "label": "Burst duration (s)",
+    "order": 2,
+    "width": "4",
+    "height": "1",
+    "topic": "burstTimeS",
+    "topicType": "str",
+    "min": 1,
+    "max": 600,
+    "step": 1,
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnDelay": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "className": "",
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "spinner": "default",
+    "x": 1000,
+    "y": 640,
+    "wires": [
+      [
+        "bcf30dcb73e4d924"
+      ]
+    ]
+  },
+  {
+    "id": "fa57f4fec629a689",
+    "type": "ui-number-input",
+    "z": "bd022e0498a207f0",
+    "group": "903394e16da4ce55",
+    "name": "'Water moving' above (L/min)",
+    "label": "'Water moving' above (L/min)",
+    "order": 3,
+    "width": "4",
+    "height": "1",
+    "topic": "leakMinFlow",
+    "topicType": "str",
+    "min": 0.05,
+    "max": 5,
+    "step": 0.05,
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnDelay": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "className": "",
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "spinner": "default",
+    "x": 1000,
+    "y": 680,
+    "wires": [
+      [
+        "bcf30dcb73e4d924"
+      ]
+    ]
+  },
+  {
+    "id": "5451e4a40425af41",
+    "type": "ui-number-input",
+    "z": "bd022e0498a207f0",
+    "group": "903394e16da4ce55",
+    "name": "Continuous-flow limit (s)",
+    "label": "Continuous-flow limit (s)",
+    "order": 4,
+    "width": "4",
+    "height": "1",
+    "topic": "contLimitS",
+    "topicType": "str",
+    "min": 10,
+    "max": 86400,
+    "step": 10,
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnDelay": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "className": "",
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "spinner": "default",
+    "x": 1000,
+    "y": 720,
+    "wires": [
+      [
+        "bcf30dcb73e4d924"
+      ]
+    ]
+  },
+  {
+    "id": "8e79a133ed15ff41",
+    "type": "ui-number-input",
+    "z": "bd022e0498a207f0",
+    "group": "903394e16da4ce55",
+    "name": "Max litres per usage (L)",
+    "label": "Max litres per usage (L)",
+    "order": 5,
+    "width": "4",
+    "height": "1",
+    "topic": "maxEventL",
+    "topicType": "str",
+    "min": 1,
+    "max": 10000,
+    "step": 5,
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnDelay": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "className": "",
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "spinner": "default",
+    "x": 1000,
+    "y": 760,
+    "wires": [
+      [
+        "bcf30dcb73e4d924"
+      ]
+    ]
+  },
+  {
+    "id": "bab32134c5604b22",
+    "type": "ui-number-input",
+    "z": "bd022e0498a207f0",
+    "group": "903394e16da4ce55",
+    "name": "Telemetry period (s)",
+    "label": "Telemetry period (s)",
+    "order": 6,
+    "width": "4",
+    "height": "1",
+    "topic": "telemetryS",
+    "topicType": "str",
+    "min": 1,
+    "max": 60,
+    "step": 1,
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnDelay": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "className": "",
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "spinner": "default",
+    "x": 1000,
+    "y": 800,
+    "wires": [
+      [
+        "bcf30dcb73e4d924"
+      ]
+    ]
+  },
+  {
+    "id": "d0c8a8026bafc935",
+    "type": "ui-button",
+    "z": "bd022e0498a207f0",
+    "group": "903394e16da4ce55",
+    "name": "Apply to device",
+    "label": "Apply to device",
+    "order": 7,
+    "width": "4",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "Publishes the thresholds as a retained MQTT message",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "send",
+    "iconPosition": "left",
+    "payload": "apply",
+    "payloadType": "str",
+    "topic": "apply",
+    "topicType": "str",
+    "buttonColor": "#0b7fab",
+    "textColor": "#ffffff",
+    "iconColor": "#ffffff",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 1000,
+    "y": 860,
+    "wires": [
+      [
+        "bcf30dcb73e4d924"
+      ]
+    ]
+  },
+  {
+    "id": "5405735e9e7069b9",
+    "type": "ui-spacer",
+    "group": "903394e16da4ce55",
+    "name": "spacer",
+    "tooltip": "",
+    "order": 8,
+    "width": 1,
+    "height": 1,
+    "className": ""
+  },
+  {
+    "id": "bcf30dcb73e4d924",
+    "type": "function",
+    "z": "bd022e0498a207f0",
+    "name": "stage + apply thresholds",
+    "func": "// Collect edited thresholds; \"Apply\" publishes the merged config (retained) to the device\nconst device = 'dev01';\nconst limits = { maxFlow: [1, 60], burstTimeS: [1, 600], leakMinFlow: [0.05, 5], contLimitS: [10, 86400],\n                  maxEventL: [1, 10000], telemetryS: [1, 60] };\nconst pending = flow.get('pendingConfig') || {};\nif (msg.topic !== 'apply') {\n    if (limits[msg.topic] && typeof msg.payload === 'number') pending[msg.topic] = msg.payload;\n    flow.set('pendingConfig', pending);\n    node.status({ fill: 'yellow', shape: 'ring', text: Object.keys(pending).length + ' unsaved change(s)' });\n    return null;\n}\nconst cfg = Object.assign({}, global.get('deviceConfig') || {}, pending);\nfor (const [k, [lo, hi]] of Object.entries(limits)) {\n    if (typeof cfg[k] !== 'number' || cfg[k] < lo || cfg[k] > hi) {\n        return [null, { payload: `❌ ${k} must be between ${lo} and ${hi}` }];\n    }\n}\nfor (const k of ['burstTimeS', 'contLimitS', 'telemetryS']) cfg[k] = Math.round(cfg[k]);\nflow.set('pendingConfig', {});\nnode.status({ fill: 'green', shape: 'dot', text: 'published' });\nreturn [{ topic: 'send', device, command: 'config', payload: cfg }, null];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1220,
+    "y": 700,
+    "wires": [
+      [
+        "dc72ba863b379eca"
+      ],
+      [
+        "01dd0f18b6538194"
+      ]
+    ]
+  },
+  {
+    "id": "3b9f9f087e7d2976",
+    "type": "mqtt in",
+    "z": "bd022e0498a207f0",
+    "name": "swm/+/config",
+    "topic": "swm/+/config",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "ceb8885a255bfb14",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 920,
+    "wires": [
+      [
+        "3212b8c63843a929"
+      ]
+    ]
+  },
+  {
+    "id": "3212b8c63843a929",
+    "type": "function",
+    "z": "bd022e0498a207f0",
+    "name": "config → inputs",
+    "func": "// Retained device config -> show current values in the inputs\nconst c = msg.payload || {};\nglobal.set('deviceConfig', c);\nconst keys = ['maxFlow', 'burstTimeS', 'leakMinFlow', 'contLimitS', 'maxEventL', 'telemetryS'];\nreturn keys.map((k) => (typeof c[k] === 'number' ? { payload: c[k] } : null));",
+    "outputs": 6,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 360,
+    "y": 920,
+    "wires": [
+      [
+        "58b734d258159ffd"
+      ],
+      [
+        "8cc7eebd22f98c17"
+      ],
+      [
+        "fa57f4fec629a689"
+      ],
+      [
+        "5451e4a40425af41"
+      ],
+      [
+        "8e79a133ed15ff41"
+      ],
+      [
+        "bab32134c5604b22"
+      ]
+    ]
+  },
+  {
+    "id": "bbd9752c7951690c",
+    "type": "ui-number-input",
+    "z": "bd022e0498a207f0",
+    "group": "b071db89f0bf145f",
+    "name": "Daily quota (L)",
+    "label": "Daily quota (L)",
+    "order": 1,
+    "width": "4",
+    "height": "1",
+    "topic": "dailyQuotaL",
+    "topicType": "str",
+    "min": 10,
+    "max": 10000,
+    "step": 10,
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnDelay": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "className": "",
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "spinner": "default",
+    "x": 1000,
+    "y": 960,
+    "wires": [
+      [
+        "def0882836128d4f"
+      ]
+    ]
+  },
+  {
+    "id": "7649b1476cd0640a",
+    "type": "ui-number-input",
+    "z": "bd022e0498a207f0",
+    "group": "b071db89f0bf145f",
+    "name": "Night window start (hour)",
+    "label": "Night window start (hour)",
+    "order": 2,
+    "width": "4",
+    "height": "1",
+    "topic": "nightStart",
+    "topicType": "str",
+    "min": 0,
+    "max": 23,
+    "step": 1,
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnDelay": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "className": "",
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "spinner": "default",
+    "x": 1000,
+    "y": 1000,
+    "wires": [
+      [
+        "def0882836128d4f"
+      ]
+    ]
+  },
+  {
+    "id": "7f38412b25254d58",
+    "type": "ui-number-input",
+    "z": "bd022e0498a207f0",
+    "group": "b071db89f0bf145f",
+    "name": "Night window end (hour)",
+    "label": "Night window end (hour)",
+    "order": 3,
+    "width": "4",
+    "height": "1",
+    "topic": "nightEnd",
+    "topicType": "str",
+    "min": 0,
+    "max": 23,
+    "step": 1,
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnDelay": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "className": "",
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "spinner": "default",
+    "x": 1000,
+    "y": 1040,
+    "wires": [
+      [
+        "def0882836128d4f"
+      ]
+    ]
+  },
+  {
+    "id": "def0882836128d4f",
+    "type": "function",
+    "z": "bd022e0498a207f0",
+    "name": "backend settings",
+    "func": "// Backend analytics settings (also pushes current values to the inputs on start)\nconst cfg = global.get('backendCfg') || { dailyQuotaL: 500, nightStart: 1, nightEnd: 5 };\nif (msg.topic === 'init') return [null, { payload: cfg.dailyQuotaL }, { payload: cfg.nightStart }, { payload: cfg.nightEnd }];\nif (msg.topic in cfg && typeof msg.payload === 'number') {\n    cfg[msg.topic] = msg.payload;\n    global.set('backendCfg', cfg);\n    return [{ payload: `✅ backend ${msg.topic} = ${msg.payload}` }, null, null, null];\n}\nreturn null;",
+    "outputs": 4,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1220,
+    "y": 1000,
+    "wires": [
+      [
+        "01dd0f18b6538194"
+      ],
+      [
+        "bbd9752c7951690c"
+      ],
+      [
+        "7649b1476cd0640a"
+      ],
+      [
+        "7f38412b25254d58"
+      ]
+    ]
+  },
+  {
+    "id": "ee866370e83a5398",
+    "type": "inject",
+    "z": "bd022e0498a207f0",
+    "name": "push defaults on start",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "topic": "init",
+    "payload": "",
+    "payloadType": "date",
+    "x": 1000,
+    "y": 1080,
+    "wires": [
+      [
+        "def0882836128d4f"
+      ]
+    ]
+  }
+]
