@@ -1,0 +1,11 @@
+.env
+.venv/
+**/.pio/
+**/include/secrets.h
+__pycache__/
+.pytest_cache/
+logs/
+data/
+node-red/backups/
+dist/
+*.bak

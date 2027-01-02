@@ -1,0 +1,9 @@
+[wokwi]
+version = 1
+firmware = '.pio/build/esp32dev/firmware.bin'
+elf = '.pio/build/esp32dev/firmware.elf'
+
+# Custom part: water pipe + YF-S201 flow sensor (source in chips/yf-s201/, build: scripts/build_chip.sh)
+[[chip]]
+name = 'yf-s201'
+binary = 'chips/yf-s201.chip.wasm'

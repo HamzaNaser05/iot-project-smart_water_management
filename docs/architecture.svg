@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1505 850" width="1505" height="850" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker>
+    <marker id="dn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9730d"/></marker>
+    <marker id="gy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#616e7c"/></marker>
+    <style>
+      .t  { font-size: 13px; fill: #1f2933; }
+      .ts { font-size: 11px; fill: #3e4c59; }
+      .tb { font-size: 13px; font-weight: 600; fill: #1f2933; }
+      .h  { font-size: 15px; font-weight: 700; fill: #1f2933; }
+      .lbl{ font-size: 11px; fill: #1f2933; }
+      .box{ fill: #ffffff; stroke: #9aa5b1; stroke-width: 1.2; }
+      .big{ fill: #ffffff; stroke: #52606d; stroke-width: 1.6; }
+      .sub{ fill: #f5f7fa; stroke: #cbd2d9; stroke-width: 1; }
+      .up { stroke: #1f6fb2; stroke-width: 2.2; fill: none; marker-end: url(#up); }
+      .dn { stroke: #d9730d; stroke-width: 2.2; fill: none; marker-end: url(#dn); }
+      .gy { stroke: #616e7c; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; marker-end: url(#gy); }
+    </style>
+  </defs>
+
+  <rect width="1505" height="850" fill="#ffffff"/>
+  <text x="752" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2933">Smart Water Management: 4-layer IoT architecture</text>
+
+  <!-- layer bands -->
+  <rect x="15"   y="60" width="285" height="715" rx="10" fill="#eaf4fb"/>
+  <rect x="318"  y="60" width="345" height="715" rx="10" fill="#ebf6ee"/>
+  <rect x="680"  y="60" width="410" height="715" rx="10" fill="#fbf4e8"/>
+  <rect x="1107" y="60" width="383" height="715" rx="10" fill="#f2effa"/>
+  <text x="157"  y="86" text-anchor="middle" class="h">1 · Perception &amp; actuation</text>
+  <text x="490"  y="86" text-anchor="middle" class="h">2 · Edge / device processing</text>
+  <text x="885"  y="86" text-anchor="middle" class="h">3 · Network / connectivity</text>
+  <text x="1298" y="86" text-anchor="middle" class="h">4 · Application / IoT platform</text>
+  <text x="157"  y="104" text-anchor="middle" class="ts">simulated in Wokwi</text>
+  <text x="490"  y="104" text-anchor="middle" class="ts">C++ firmware, PlatformIO</text>
+  <text x="885"  y="104" text-anchor="middle" class="ts">Wi-Fi + MQTT 3.1.1, private broker</text>
+  <text x="1298" y="104" text-anchor="middle" class="ts">Node-RED on the local computer</text>
+
+  <!-- ===== Layer 1 ===== -->
+  <rect x="30" y="135" width="250" height="70" rx="6" fill="#ffffff" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+  <text x="155" y="157" text-anchor="middle" class="tb">Test inputs (Wokwi sliders)</text>
+  <text x="155" y="175" text-anchor="middle" class="ts">tap demand 0–30 L/min</text>
+  <text x="155" y="191" text-anchor="middle" class="ts">"valve stuck open" fault</text>
+  <path d="M155,205 L155,238" class="gy"/>
+
+  <rect x="30" y="240" width="250" height="72" rx="6" class="box"/>
+  <text x="155" y="262" text-anchor="middle" class="tb">Flow sensor YF-S201</text>
+  <text x="155" y="279" text-anchor="middle" class="ts">custom Wokwi chip (C → WebAssembly)</text>
+  <text x="155" y="295" text-anchor="middle" class="ts">F(Hz) = 7.5 × Q(L/min) · 450 pulses/L</text>
+
+  <rect x="30" y="342" width="250" height="72" rx="6" class="box"/>
+  <text x="155" y="364" text-anchor="middle" class="tb">Relay + solenoid valve</text>
+  <text x="155" y="381" text-anchor="middle" class="ts">NC contact feeds the pipe: relay ON</text>
+  <text x="155" y="397" text-anchor="middle" class="ts">= valve closed = flow stops (blue LED)</text>
+  <path d="M155,342 L155,315" class="dn"/>
+  <text x="162" y="333" class="lbl">water on/off</text>
+
+  <rect x="30" y="432" width="250" height="56" rx="6" class="box"/>
+  <text x="155" y="455" text-anchor="middle" class="tb">Status LEDs + buzzer</text>
+  <text x="155" y="473" text-anchor="middle" class="ts">green idle · yellow in use · red alarm</text>
+
+  <rect x="30" y="506" width="250" height="56" rx="6" class="box"/>
+  <text x="155" y="529" text-anchor="middle" class="tb">LCD 1602 (I²C)</text>
+  <text x="155" y="547" text-anchor="middle" class="ts">flow, valve, total litres, state</text>
+
+  <rect x="30" y="580" width="250" height="56" rx="6" class="box"/>
+  <text x="155" y="603" text-anchor="middle" class="tb">Push button</text>
+  <text x="155" y="621" text-anchor="middle" class="ts">short: reset / valve · long: mute</text>
+
+  <!-- ===== Layer 2: ESP32 ===== -->
+  <rect x="335" y="135" width="310" height="520" rx="8" class="big"/>
+  <text x="490" y="160" text-anchor="middle" class="tb">ESP32 DevKit-C (FreeRTOS)</text>
+  <rect x="352" y="174" width="276" height="48" rx="5" class="sub"/>
+  <text x="490" y="194" text-anchor="middle" class="t">MQTT client (esp-mqtt) + SNTP clock</text>
+  <text x="490" y="211" text-anchor="middle" class="ts">QoS 1, Last Will, auto-reconnect</text>
+  <rect x="352" y="234" width="276" height="56" rx="5" class="sub"/>
+  <text x="490" y="256" text-anchor="middle" class="t">Pulse counter (interrupt)</text>
+  <text x="490" y="273" text-anchor="middle" class="ts">L/min every 1 s · total litres</text>
+  <rect x="352" y="302" width="276" height="104" rx="5" class="sub"/>
+  <text x="490" y="322" text-anchor="middle" class="t">Leak detector (edge rules)</text>
+  <text x="490" y="340" text-anchor="middle" class="ts">burst: flow &gt; max for 10 s</text>
+  <text x="490" y="355" text-anchor="middle" class="ts">continuous flow &gt; 60 s (leak)</text>
+  <text x="490" y="370" text-anchor="middle" class="ts">excess litres in one usage event</text>
+  <text x="490" y="385" text-anchor="middle" class="ts">valve failure · sensor fault</text>
+  <text x="490" y="400" text-anchor="middle" class="ts">→ close valve + alarm</text>
+  <rect x="352" y="418" width="276" height="48" rx="5" class="sub"/>
+  <text x="490" y="438" text-anchor="middle" class="t">State machine</text>
+  <text x="490" y="455" text-anchor="middle" class="ts">IDLE → IN_USE → ALARM</text>
+  <rect x="352" y="478" width="276" height="48" rx="5" class="sub"/>
+  <text x="490" y="498" text-anchor="middle" class="t">Offline buffers + flash (NVS)</text>
+  <text x="490" y="515" text-anchor="middle" class="ts">300 samples, 16 alerts · totals, thresholds</text>
+  <rect x="352" y="538" width="276" height="48" rx="5" class="sub"/>
+  <text x="490" y="558" text-anchor="middle" class="t">Local UI driver</text>
+  <text x="490" y="575" text-anchor="middle" class="ts">LCD, LEDs, buzzer, debounced button</text>
+  <rect x="352" y="598" width="276" height="42" rx="5" class="sub"/>
+  <text x="490" y="624" text-anchor="middle" class="t">Task watchdog (10 s)</text>
+
+  <!-- L1 <-> L2 arrows -->
+  <path d="M280,268 L335,268" class="up"/>
+  <text x="307" y="261" text-anchor="middle" class="lbl">GPIO27</text>
+  <path d="M335,378 L282,378" class="dn"/>
+  <text x="307" y="371" text-anchor="middle" class="lbl">GPIO26</text>
+  <path d="M335,460 L282,460" class="dn"/>
+  <text x="307" y="453" text-anchor="middle" class="lbl" font-size="9.5">18,19,23,25</text>
+  <path d="M335,534 L282,534" class="dn"/>
+  <text x="307" y="527" text-anchor="middle" class="lbl">I²C 21/22</text>
+  <path d="M280,608 L335,608" class="up"/>
+  <text x="307" y="601" text-anchor="middle" class="lbl">GPIO14</text>
+
+  <!-- ===== Layer 3 ===== -->
+  <rect x="760" y="174" width="250" height="56" rx="6" class="box"/>
+  <text x="885" y="197" text-anchor="middle" class="tb">Wi-Fi 802.11 (2.4 GHz)</text>
+  <text x="885" y="215" text-anchor="middle" class="ts">SSID Wokwi-GUEST</text>
+  <rect x="760" y="262" width="250" height="64" rx="6" class="box"/>
+  <text x="885" y="285" text-anchor="middle" class="tb">Wokwi private gateway</text>
+  <text x="885" y="302" text-anchor="middle" class="ts">host.wokwi.internal → this computer</text>
+  <text x="885" y="317" text-anchor="middle" class="ts">(no public internet broker)</text>
+  <path d="M885,230 L885,260" class="up"/>
+  <path d="M885,326 L885,356" class="up"/>
+  <text x="893" y="346" class="lbl">TCP 1883</text>
+
+  <rect x="745" y="358" width="280" height="190" rx="8" class="big"/>
+  <text x="885" y="382" text-anchor="middle" class="tb">Mosquitto MQTT broker</text>
+  <text x="885" y="404" text-anchor="middle" class="ts">MQTT 3.1.1 · listens on 127.0.0.1:1883</text>
+  <text x="885" y="424" text-anchor="middle" class="ts">username + password for every client</text>
+  <text x="885" y="444" text-anchor="middle" class="ts">topic ACL per user (device can't send cmd)</text>
+  <text x="885" y="464" text-anchor="middle" class="ts">retained status + config</text>
+  <text x="885" y="484" text-anchor="middle" class="ts">Last Will "offline" when device dies</text>
+  <text x="885" y="504" text-anchor="middle" class="ts">persistent sessions: QoS 1 queued</text>
+  <text x="885" y="524" text-anchor="middle" class="ts">while backend is away · disk persistence</text>
+
+  <rect x="745" y="568" width="280" height="190" rx="6" fill="#ffffff" stroke="#cbd2d9"/>
+  <text x="885" y="590" text-anchor="middle" class="tb">Topics  swm/dev01/…</text>
+  <text y="613" class="ts"><tspan x="758">↑ telemetry</tspan><tspan x="832">QoS 1</tspan><tspan x="892">every 2 s + on change</tspan></text>
+  <text y="633" class="ts"><tspan x="758">↑ alert</tspan><tspan x="832">QoS 1</tspan><tspan x="892">leak / fault / cleared</tspan></text>
+  <text y="653" class="ts"><tspan x="758">↑ status</tspan><tspan x="832">QoS 1 ret.</tspan><tspan x="892">online · LWT offline</tspan></text>
+  <text y="673" class="ts"><tspan x="758">↑ ack</tspan><tspan x="832">QoS 1</tspan><tspan x="892">command results</tspan></text>
+  <text y="693" class="ts"><tspan x="758">↓ cmd</tspan><tspan x="832">QoS 1</tspan><tspan x="892">valve · reset · mute · ping</tspan></text>
+  <text y="713" class="ts"><tspan x="758">↓ config</tspan><tspan x="832">QoS 1 ret.</tspan><tspan x="892">thresholds</tspan></text>
+  <text x="760" y="738" class="ts">payloads: JSON with boot id + sequence no.</text>
+
+  <!-- L2 <-> L3 -->
+  <path d="M645,192 L758,192" class="up"/>
+  <text x="702" y="166" text-anchor="middle" class="lbl">telemetry · alert</text>
+  <text x="702" y="180" text-anchor="middle" class="lbl">status · ack</text>
+  <path d="M758,214 L647,214" class="dn"/>
+  <text x="702" y="232" text-anchor="middle" class="lbl">cmd · config</text>
+
+  <!-- ===== Layer 4: Node-RED ===== -->
+  <rect x="1125" y="135" width="350" height="500" rx="8" class="big"/>
+  <text x="1300" y="160" text-anchor="middle" class="tb">Node-RED backend</text>
+  <rect x="1142" y="174" width="316" height="48" rx="5" class="sub"/>
+  <text x="1300" y="194" text-anchor="middle" class="t">MQTT in / out</text>
+  <text x="1300" y="211" text-anchor="middle" class="ts">persistent session, QoS 1, birth / will</text>
+  <rect x="1142" y="232" width="316" height="62" rx="5" class="sub"/>
+  <text x="1300" y="252" text-anchor="middle" class="t">Validate + enrich</text>
+  <text x="1300" y="269" text-anchor="middle" class="ts">range checks · drop duplicates (boot+seq)</text>
+  <text x="1300" y="284" text-anchor="middle" class="ts">clock correction · litres per sample</text>
+  <rect x="1142" y="304" width="316" height="62" rx="5" class="sub"/>
+  <text x="1300" y="324" text-anchor="middle" class="t">Backend analytics + alerts</text>
+  <text x="1300" y="341" text-anchor="middle" class="ts">night flow · daily quota · stale data</text>
+  <text x="1300" y="356" text-anchor="middle" class="ts">device online / offline</text>
+  <rect x="1142" y="376" width="316" height="48" rx="5" class="sub"/>
+  <text x="1300" y="396" text-anchor="middle" class="t">SQLite history</text>
+  <text x="1300" y="413" text-anchor="middle" class="ts">telemetry · alerts · commands (90 days)</text>
+  <rect x="1142" y="434" width="316" height="48" rx="5" class="sub"/>
+  <text x="1300" y="454" text-anchor="middle" class="t">Dashboard 2.0</text>
+  <text x="1300" y="471" text-anchor="middle" class="ts">Live · History · Alerts · Control pages</text>
+  <rect x="1142" y="492" width="316" height="62" rx="5" class="sub"/>
+  <text x="1300" y="512" text-anchor="middle" class="t">Remote control</text>
+  <text x="1300" y="529" text-anchor="middle" class="ts">valve · reset · mute · ping → acknowledged</text>
+  <text x="1300" y="544" text-anchor="middle" class="ts">thresholds validated, sent retained</text>
+  <rect x="1142" y="564" width="316" height="56" rx="5" class="sub"/>
+  <text x="1300" y="585" text-anchor="middle" class="t">HTTP API</text>
+  <text x="1300" y="602" text-anchor="middle" class="ts">CSV export · /swm/api/status (JSON)</text>
+
+  <rect x="1150" y="680" width="300" height="62" rx="6" class="box"/>
+  <text x="1300" y="704" text-anchor="middle" class="tb">Web browser</text>
+  <text x="1300" y="722" text-anchor="middle" class="ts">homeowner / facility manager</text>
+  <path d="M1280,637 L1280,678" class="up"/>
+  <path d="M1320,678 L1320,639" class="dn"/>
+  <text x="1188" y="662" text-anchor="middle" class="lbl">HTTP + WebSocket</text>
+  <text x="1395" y="662" text-anchor="middle" class="lbl">clicks, settings</text>
+
+  <!-- L3 <-> L4 -->
+  <path d="M1025,430 L1123,430" class="up"/>
+  <text x="1074" y="420" text-anchor="middle" class="lbl">swm/+/…</text>
+  <path d="M1123,470 L1027,470" class="dn"/>
+  <text x="1074" y="490" text-anchor="middle" class="lbl">cmd · config</text>
+
+  <!-- legend -->
+  <g transform="translate(30,800)">
+    <path d="M0,0 L50,0" class="up"/><text x="60" y="4" class="t">data uplink (sensor → platform)</text>
+    <path d="M300,0 L350,0" class="dn"/><text x="360" y="4" class="t">control path (platform / edge → actuator)</text>
+    <path d="M660,0 L710,0" class="gy"/><text x="720" y="4" class="t">simulation test input</text>
+    <text x="930" y="4" class="t">Leak decisions are made on the ESP32, so the valve still closes when the network is down.</text>
+  </g>
+</svg>

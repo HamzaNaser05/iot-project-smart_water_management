@@ -1,0 +1,4 @@
+# Keep shell scripts LF so they still run on Linux after a Windows checkout
+*.sh   text eol=lf
+*.ps1  text eol=crlf
+*      text=auto

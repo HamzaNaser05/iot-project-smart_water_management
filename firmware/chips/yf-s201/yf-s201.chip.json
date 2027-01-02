@@ -1,0 +1,23 @@
+{
+  "name": "Water pipe + YF-S201 flow sensor",
+  "author": "Hamza Nasser, Osaid Motawi",
+  "pins": ["VCC", "GND", "OUT", "VALVE"],
+  "controls": [
+    {
+      "id": "flow",
+      "label": "Tap demand (L/min)",
+      "type": "range",
+      "min": 0,
+      "max": 30,
+      "step": 0.1
+    },
+    {
+      "id": "stuck",
+      "label": "Valve stuck open (fault)",
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    }
+  ]
+}

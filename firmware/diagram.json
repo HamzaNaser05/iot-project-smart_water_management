@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "author": "Hamza Nasser, Osaid Motawi",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb1",
+      "top": 304.2,
+      "left": -170,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb2",
+      "top": 304.2,
+      "left": 620,
+      "attrs": {}
+    },
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 600,
+      "left": -60,
+      "attrs": {}
+    },
+    {
+      "type": "chip-yf-s201",
+      "id": "pipe",
+      "top": 190,
+      "left": -440,
+      "attrs": {
+        "flow": "0",
+        "stuck": "0"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": -10,
+      "left": -500,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_valve",
+      "top": 386.4,
+      "left": -49.6,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_valve",
+      "top": 311.6,
+      "left": -16.6,
+      "attrs": {
+        "color": "blue",
+        "label": "VALVE OPEN"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 295,
+      "left": 985,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_g",
+      "top": 311.6,
+      "left": 869.4,
+      "attrs": {
+        "color": "green",
+        "label": "IDLE"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_y",
+      "top": 311.6,
+      "left": 783.0,
+      "attrs": {
+        "color": "yellow",
+        "label": "IN USE"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_r",
+      "top": 311.6,
+      "left": 696.6,
+      "attrs": {
+        "color": "red",
+        "label": "ALARM"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_g",
+      "top": 386.4,
+      "left": 836.4,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_y",
+      "top": 386.4,
+      "left": 750.0,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_r",
+      "top": 386.4,
+      "left": 663.6,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 269.6,
+      "left": -115.0,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn",
+      "top": 381.3,
+      "left": 37.6,
+      "attrs": {
+        "color": "blue",
+        "label": "RESET / VALVE"
+      },
+      "rotate": 270
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:5V",
+      "bb1:tp.1",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "bb1:tn.1",
+      "black",
+      [
+        "h-98.21",
+        "v-431.3"
+      ]
+    ],
+    [
+      "esp:3V3",
+      "bb1:bp.1",
+      "red",
+      [
+        "h-88.61",
+        "v-142.5"
+      ]
+    ],
+    [
+      "esp:27",
+      "bb1:4b.j",
+      "green",
+      []
+    ],
+    [
+      "bb1:4b.f",
+      "bb1:4t.e",
+      "green",
+      []
+    ],
+    [
+      "esp:26",
+      "bb1:6b.j",
+      "orange",
+      []
+    ],
+    [
+      "bb1:6b.f",
+      "bb1:6t.e",
+      "orange",
+      []
+    ],
+    [
+      "esp:25",
+      "bb1:8b.j",
+      "orange",
+      []
+    ],
+    [
+      "bb1:8b.f",
+      "bb1:8t.e",
+      "orange",
+      []
+    ],
+    [
+      "pipe:OUT",
+      "bb1:4t.a",
+      "green",
+      []
+    ],
+    [
+      "pipe:VCC",
+      "bb1:tp.5",
+      "red",
+      [
+        "h-16",
+        "v175.82",
+        "h268.8",
+        "v-67.2",
+        "h84.8"
+      ]
+    ],
+    [
+      "pipe:GND",
+      "bb1:tn.5",
+      "black",
+      [
+        "v22.22",
+        "h339.2",
+        "v91.9"
+      ]
+    ],
+    [
+      "relay:IN",
+      "bb1:6t.a",
+      "orange",
+      [
+        "h14",
+        "v-38.4",
+        "h233.2",
+        "v393.6",
+        "h28.8"
+      ]
+    ],
+    [
+      "relay:VCC",
+      "bb1:tp.7",
+      "red",
+      [
+        "h34",
+        "v80",
+        "h232.4",
+        "v179",
+        "h36.8"
+      ]
+    ],
+    [
+      "relay:GND",
+      "bb1:tn.7",
+      "black",
+      [
+        "h24",
+        "v-40",
+        "h290.4",
+        "v343.3"
+      ]
+    ],
+    [
+      "relay:COM",
+      "bb1:bp.7",
+      "red",
+      [
+        "h-14",
+        "v105",
+        "h413.6",
+        "v363.3"
+      ]
+    ],
+    [
+      "relay:NC",
+      "bb1:11t.a",
+      "blue",
+      [
+        "h-24",
+        "v125",
+        "h481.2",
+        "v192.8",
+        "h-28.8",
+        "v5.4"
+      ]
+    ],
+    [
+      "pipe:VALVE",
+      "bb1:11t.b",
+      "blue",
+      []
+    ],
+    [
+      "esp:23",
+      "bb2:3b.j",
+      "red",
+      []
+    ],
+    [
+      "bb2:3b.f",
+      "bb2:3t.c",
+      "red",
+      []
+    ],
+    [
+      "esp:19",
+      "bb2:12b.j",
+      "yellow",
+      []
+    ],
+    [
+      "bb2:12b.f",
+      "bb2:12t.c",
+      "yellow",
+      []
+    ],
+    [
+      "esp:18",
+      "bb2:21b.j",
+      "green",
+      []
+    ],
+    [
+      "bb2:21b.f",
+      "bb2:21t.c",
+      "green",
+      []
+    ],
+    [
+      "bb1:tn.25",
+      "bb2:tn.1",
+      "black",
+      []
+    ],
+    [
+      "bb1:tp.25",
+      "bb2:tp.1",
+      "red",
+      []
+    ],
+    [
+      "bb2:8t.c",
+      "bb2:tn.8",
+      "black",
+      []
+    ],
+    [
+      "bb2:17t.c",
+      "bb2:tn.17",
+      "black",
+      []
+    ],
+    [
+      "bb2:26t.c",
+      "bb2:tn.24",
+      "black",
+      []
+    ],
+    [
+      "bb1:16t.c",
+      "bb1:tn.16",
+      "black",
+      []
+    ],
+    [
+      "esp:14",
+      "bb1:21b.f",
+      "blue",
+      []
+    ],
+    [
+      "bb1:23t.b",
+      "bb1:tn.23",
+      "black",
+      []
+    ],
+    [
+      "bb1:7t.c",
+      "bb1:tn.7",
+      "black",
+      []
+    ],
+    [
+      "lcd:GND",
+      "bb2:tn.18",
+      "black",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "bb2:tp.19",
+      "red",
+      []
+    ],
+    [
+      "esp:21",
+      "bb2:29b.j",
+      "purple",
+      []
+    ],
+    [
+      "bb2:29b.f",
+      "bb2:29t.c",
+      "purple",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "bb2:29t.a",
+      "purple",
+      []
+    ],
+    [
+      "esp:22",
+      "bb2:30b.j",
+      "gray",
+      []
+    ],
+    [
+      "bb2:30b.f",
+      "bb2:30t.c",
+      "gray",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "bb2:30t.a",
+      "gray",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
